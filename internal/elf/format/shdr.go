@@ -22,13 +22,15 @@ func PrintSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data [
 	sb.WriteString(")\n\n")
 
 	sb.WriteString(
-		ui.Magenta.Sprintf("%-7s%-24s%-16s%-10s%-10s%s\n",
+		ui.Magenta.Sprintf("%-7s%-24s%-16s%-19s%-12s%-12s%-8s%s\n",
 			"",
 			"Name",
 			"Type",
+			"Address",
+			"Offset",
+			"Size",
 			"Flags",
 			"Align",
-			"Address",
 		))
 
 	strtab := types.GetStringTable(data, ehdr, shdr)
@@ -36,13 +38,15 @@ func PrintSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data [
 	// Table rows
 	for i := range shdr {
 		sh := &shdr[i]
-		fmt.Fprintf(&sb, "%s%s%s%s%s%s\n",
+		fmt.Fprintf(&sb, "%s%s%s%s%s%s%s%s\n",
 			ui.Red.Sprintf("%-7s", fmt.Sprintf("[%02d]", i)),
 			ui.Cyan.Sprintf("%-24s", types.GetSectionNameFromStringTable(strtab, sh)),
 			ui.Yellow.Sprintf("%-16s", types.GetSType(sh.Sh_type)),
-			ui.Yellow.Sprintf("%-10s", fmt.Sprintf("%#04x", sh.Sh_flags)),
-			ui.Yellow.Sprintf("%-10s", fmt.Sprintf("%#04x", sh.Sh_addralign)),
-			ui.Green.Sprintf("%#016x", sh.Sh_addr),
+			ui.Green.Sprintf("%-19s", fmt.Sprintf("%#016x", sh.Sh_addr)),
+			ui.Green.Sprintf("%-12s", fmt.Sprintf("%#08x", sh.Sh_offset)),
+			ui.Green.Sprintf("%-12s", fmt.Sprintf("%#08x", sh.Sh_size)),
+			ui.Yellow.Sprintf("%-8s", fmt.Sprintf("%#04x", sh.Sh_flags)),
+			ui.Yellow.Sprintf("%#04x", sh.Sh_addralign),
 		)
 	}
 	fmt.Print(sb.String())
