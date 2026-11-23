@@ -281,6 +281,7 @@ const (
 	SHT_RELR           uint32 = 19         /* RELR relative relocations */
 	SHT_NUM            uint32 = 20         /* Number of defined types.  */
 	SHT_LOOS           uint32 = 0x60000000 /* Start OS-specific.  */
+	SHT_GNU_SFRAME     uint32 = 0x6ffffff4 /* GNU SFrame stack trace format.  */
 	SHT_GNU_ATTRIBUTES uint32 = 0x6ffffff5 /* Object attributes.  */
 	SHT_GNU_HASH       uint32 = 0x6ffffff6 /* GNU-style hash table.  */
 	SHT_GNU_LIBLIST    uint32 = 0x6ffffff7 /* Prelink library list */

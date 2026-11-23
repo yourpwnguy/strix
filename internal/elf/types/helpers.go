@@ -647,6 +647,8 @@ func GetSType(shType uint32) string {
 		return "SYMTAB_SHNDX"
 	case SHT_RELR:
 		return "RELR"
+	case SHT_GNU_SFRAME:
+		return "GNU_SFRAME"
 	case SHT_GNU_ATTRIBUTES:
 		return "GNU_ATTRIBUTES"
 	case SHT_GNU_HASH:
