@@ -37,40 +37,41 @@ func PrintProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr [
 	sb.WriteString(")\n\n")
 
 	sb.WriteString(
-		ui.Magenta.Sprintf("%-7s%-16s%-8s%-11s%-21s%-21s%s\n%49s%20s\n",
+		ui.Magenta.Sprintf("%-7s%-16s%-19s%-19s%s\n",
 			"",
 			"Type",
-			"Flags",
-			"Align",
 			"Offset",
 			"VirtAddr",
 			"PhysAddr",
+		))
+	sb.WriteString(
+		ui.Magenta.Sprintf("%-7s%-16s%-19s%-19s%-6s%s\n",
+			"",
+			"",
 			"FileSiz",
 			"MemSiz",
+			"Flags",
+			"Align",
 		))
 
 	// Table rows
 	for i := range phdr {
 		ph := &phdr[i]
-		fmt.Fprintf(&sb, "%-16s%-25s%s  %-20s%-30s%-30s%s\n%69s%30s\n",
-
-			fmt.Sprintf("[%02s]", ui.Red.Sprintf("%02d", i)),
-
-			ui.Cyan.Sprint(types.GetPType(ph.P_type)),
-
-			types.GetPFlags(ph.P_flags),
-
-			ui.Yellow.Sprintf("%#04x", ph.P_align),
-
-			ui.Green.Sprintf("%#016x", ph.P_offset),
-
-			ui.Green.Sprintf("%#016x", ph.P_vaddr),
-
+		fmt.Fprintf(&sb, "%s%s%s%s%s\n",
+			ui.Red.Sprintf("%-7s", fmt.Sprintf("[%02d]", i)),
+			ui.Cyan.Sprintf("%-16s", types.GetPType(ph.P_type)),
+			ui.Green.Sprintf("%-19s", fmt.Sprintf("%#016x", ph.P_offset)),
+			ui.Green.Sprintf("%-19s", fmt.Sprintf("%#016x", ph.P_vaddr)),
 			ui.Green.Sprintf("%#016x", ph.P_paddr),
-
-			ui.Green.Sprintf("%#016x", ph.P_filesz),
-
-			ui.Green.Sprintf("%#016x", ph.P_memsz))
+		)
+		fmt.Fprintf(&sb, "%-7s%-16s%s%s%s%s\n",
+			"",
+			"",
+			ui.Green.Sprintf("%-19s", fmt.Sprintf("%#016x", ph.P_filesz)),
+			ui.Green.Sprintf("%-19s", fmt.Sprintf("%#016x", ph.P_memsz)),
+			types.GetPFlags(ph.P_flags),
+			ui.Yellow.Sprintf("%#04x", ph.P_align),
+		)
 	}
 
 	printSectionMapping(
