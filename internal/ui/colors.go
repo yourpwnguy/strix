@@ -2,8 +2,15 @@ package ui
 
 import "github.com/fatih/color"
 
-// I don't know why I don't wanna use faith here
-const ErrPrefix string = "\033[0m[\033[31mERR\033[0m]"
+// ErrorPrefix returns the [ERR] marker used for command errors. It falls back
+// to plain text when colors are disabled, so piped output stays clean.
+func ErrorPrefix() string {
+	if color.NoColor {
+		return "[ERR]"
+	}
+
+	return "\033[0m[" + color.RedString("ERR") + "]"
+}
 
 // Some Defined Colors
 var (

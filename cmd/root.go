@@ -24,7 +24,7 @@ func Execute() {
 }
 
 func init() {
-	rootCmd.SetErrPrefix(ui.ErrPrefix)
+	rootCmd.SetErrPrefix(ui.ErrorPrefix())
 	rootCmd.AddCommand(infoCmd)
 	rootCmd.AddCommand(phdrCmd)
 	rootCmd.AddCommand(shdrCmd)
