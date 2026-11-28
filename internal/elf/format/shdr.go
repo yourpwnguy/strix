@@ -45,7 +45,7 @@ func PrintSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data [
 			ui.Green.Sprintf("%-19s", fmt.Sprintf("%#016x", sh.Sh_addr)),
 			ui.Green.Sprintf("%-12s", fmt.Sprintf("%#08x", sh.Sh_offset)),
 			ui.Green.Sprintf("%-12s", fmt.Sprintf("%#08x", sh.Sh_size)),
-			ui.Yellow.Sprintf("%-8s", fmt.Sprintf("%#04x", sh.Sh_flags)),
+			ui.Yellow.Sprintf("%-8s", types.GetShFlagsString(sh.Sh_flags)),
 			ui.Yellow.Sprintf("%#04x", sh.Sh_addralign),
 		)
 	}

@@ -704,74 +704,60 @@ func GetSectionNameFromStringTable(strtab []byte, section *Elf64_Shdr) string {
 	return Cstring(strtab, section.Sh_name)
 }
 
-// // Extracting sh_name from string table
-// func extractString(data []byte, offset uint32) string {
-// 	if offset >= uint32(len(data)) {
-// 		return ""
-// 	}
-//
-// 	end := offset
-// 	for end < uint32(len(data)) && data[end] != 0 {
-// 		end++
-// 	}
-// 	return string(data[offset:end])
-// }
+// GetShFlagsString returns the section flags in the same short form readelf
+// uses, for example "AX" for an executable section or "WA" for writable data.
+func GetShFlagsString(shFlags uint32) string {
+	var sb strings.Builder
+	sb.Grow(16)
 
-//
-// // Extracting sh_flags
-// func GetShFlagsString(shFlags uint32) string {
-// 	result := make([]rune, 0, 16)
-//
-// 	if shFlags&SHF_WRITE != 0 {
-// 		result = append(result, 'W')
-// 	}
-//
-// 	if shFlags&SHF_ALLOC != 0 {
-// 		result = append(result, 'A')
-// 	}
-// 	if shFlags&SHF_EXECINSTR != 0 {
-// 		result = append(result, 'X')
-// 	}
-// 	if shFlags&SHF_MERGE != 0 {
-// 		result = append(result, 'M')
-// 	}
-// 	if shFlags&SHF_STRINGS != 0 {
-// 		result = append(result, 'S')
-// 	}
-// 	if shFlags&SHF_INFO_LINK != 0 {
-// 		result = append(result, 'I')
-// 	}
-// 	if shFlags&SHF_LINK_ORDER != 0 {
-// 		result = append(result, 'L')
-// 	}
-// 	if shFlags&SHF_OS_NONCONFORMING != 0 {
-// 		result = append(result, 'O')
-// 	}
-// 	if shFlags&SHF_GROUP != 0 {
-// 		result = append(result, 'G')
-// 	}
-// 	if shFlags&SHF_TLS != 0 {
-// 		result = append(result, 'T')
-// 	}
-// 	if shFlags&SHF_COMPRESSED != 0 {
-// 		result = append(result, 'C')
-// 	}
-// 	if shFlags&SHF_GNU_RETAIN != 0 {
-// 		result = append(result, 'R')
-// 	}
-// 	if shFlags&SHF_EXCLUDE != 0 {
-// 		result = append(result, 'E')
-// 	}
-//
-// 	// Check for OS-specific shFlags (excluding specific bits)
-// 	if (shFlags&SHF_MASKOS) != 0 && (shFlags&SHF_GNU_RETAIN == 0) {
-// 		result = append(result, 'o')
-// 	}
-//
-// 	// Check for processor-specific shFlags
-// 	if shFlags&SHF_MASKPROC != 0 {
-// 		result = append(result, 'p')
-// 	}
-//
-// 	return string(result)
-// }
+	if shFlags&SHF_WRITE != 0 {
+		sb.WriteByte('W')
+	}
+	if shFlags&SHF_ALLOC != 0 {
+		sb.WriteByte('A')
+	}
+	if shFlags&SHF_EXECINSTR != 0 {
+		sb.WriteByte('X')
+	}
+	if shFlags&SHF_MERGE != 0 {
+		sb.WriteByte('M')
+	}
+	if shFlags&SHF_STRINGS != 0 {
+		sb.WriteByte('S')
+	}
+	if shFlags&SHF_INFO_LINK != 0 {
+		sb.WriteByte('I')
+	}
+	if shFlags&SHF_LINK_ORDER != 0 {
+		sb.WriteByte('L')
+	}
+	if shFlags&SHF_OS_NONCONFORMING != 0 {
+		sb.WriteByte('O')
+	}
+	if shFlags&SHF_GROUP != 0 {
+		sb.WriteByte('G')
+	}
+	if shFlags&SHF_TLS != 0 {
+		sb.WriteByte('T')
+	}
+	if shFlags&SHF_COMPRESSED != 0 {
+		sb.WriteByte('C')
+	}
+	if shFlags&SHF_GNU_RETAIN != 0 {
+		sb.WriteByte('R')
+	}
+	if shFlags&SHF_EXCLUDE != 0 {
+		sb.WriteByte('E')
+	}
+
+	// SHF_GNU_RETAIN lives inside SHF_MASKOS, so don't also mark it as
+	// OS-specific after printing its own flag above.
+	if shFlags&SHF_MASKOS != 0 && shFlags&SHF_GNU_RETAIN == 0 {
+		sb.WriteByte('o')
+	}
+	if shFlags&SHF_MASKPROC != 0 {
+		sb.WriteByte('p')
+	}
+
+	return sb.String()
+}
