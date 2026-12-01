@@ -1,0 +1,54 @@
+package types
+
+import "testing"
+
+func TestGetInterpreter(t *testing.T) {
+	interp := []byte("/lib64/ld-linux-x86-64.so.2\x00")
+
+	tests := []struct {
+		name string
+		phdr []Elf64_Phdr
+		data []byte
+		want string
+	}{
+		{
+			name: "valid",
+			phdr: []Elf64_Phdr{{P_type: PT_INTERP, P_offset: 0, P_filesz: uint64(len(interp))}},
+			data: interp,
+			want: "/lib64/ld-linux-x86-64.so.2",
+		},
+		{
+			name: "no interp segment",
+			phdr: []Elf64_Phdr{{P_type: PT_LOAD}},
+			data: interp,
+			want: "<Interpreter not available>",
+		},
+		{
+			name: "empty string",
+			phdr: []Elf64_Phdr{{P_type: PT_INTERP, P_offset: 0, P_filesz: 1}},
+			data: []byte{0},
+			want: "<Empty interpreter>",
+		},
+		{
+			name: "offset past end",
+			phdr: []Elf64_Phdr{{P_type: PT_INTERP, P_offset: 10, P_filesz: 4}},
+			data: []byte("short"),
+			want: "<Invalid interpreter offset>",
+		},
+		{
+			name: "zero length",
+			phdr: []Elf64_Phdr{{P_type: PT_INTERP, P_offset: 0, P_filesz: 0}},
+			data: interp,
+			want: "<Invalid interpreter offset>",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			ehdr := &Elf64_Ehdr{E_phnum: uint16(len(tt.phdr))}
+			if got := GetInterpreter(ehdr, tt.phdr, tt.data); got != tt.want {
+				t.Fatalf("GetInterpreter() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}

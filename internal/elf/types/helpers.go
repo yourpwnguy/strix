@@ -463,7 +463,9 @@ func GetEMachine(e_machine uint16) string {
 	}
 }
 
-// Getter for getting interpreter from ELF File
+// GetInterpreter returns the program interpreter path from the PT_INTERP
+// segment. A missing or out-of-range segment gets a placeholder instead of a
+// panic.
 func GetInterpreter(ehdr *Elf64_Ehdr, phdr []Elf64_Phdr, data []byte) string {
 	for i := uint16(0); i < ehdr.E_phnum; i++ {
 		if phdr[i].P_type != PT_INTERP {
@@ -480,6 +482,13 @@ func GetInterpreter(ehdr *Elf64_Ehdr, phdr []Elf64_Phdr, data []byte) string {
 		interp := data[start:end]
 		if interp[len(interp)-1] == 0 {
 			interp = interp[:len(interp)-1]
+		}
+
+		// A PT_INTERP segment that is only the null terminator is malformed,
+		// but it still reaches this point. Don't take &interp[0] on an empty
+		// slice.
+		if len(interp) == 0 {
+			return "<Empty interpreter>"
 		}
 
 		return unsafe.String(&interp[0], len(interp))
