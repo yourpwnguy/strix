@@ -706,7 +706,7 @@ func GetSectionNameFromStringTable(strtab []byte, section *Elf64_Shdr) string {
 
 // GetShFlagsString returns the section flags in the same short form readelf
 // uses, for example "AX" for an executable section or "WA" for writable data.
-func GetShFlagsString(shFlags uint32) string {
+func GetShFlagsString(shFlags uint64) string {
 	var sb strings.Builder
 	sb.Grow(16)
 

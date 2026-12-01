@@ -82,7 +82,7 @@ type Elf64_Phdr struct {
 type Elf64_Shdr struct {
 	Sh_name      Elf64_Word  // Section name (string tbl index)
 	Sh_type      Elf64_Word  // Section type
-	Sh_flags     Elf64_Word  // Section flags
+	Sh_flags     Elf64_Xword // Section flags
 	Sh_addr      Elf64_Addr  // Section virtual addr at execution
 	Sh_offset    Elf64_Off   // Section file offset
 	Sh_size      Elf64_Xword // Section size in bytes

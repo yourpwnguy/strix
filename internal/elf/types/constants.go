@@ -300,21 +300,23 @@ const (
 	SHT_LOUSER         uint32 = 0x80000000 /* Start of application-specific */
 	SHT_HIUSER         uint32 = 0x8fffffff /* End of application-specific */
 
-	// Legal values for sh_flags (section flags)
-	SHF_WRITE            uint32 = (1 << 0)   // Writable
-	SHF_ALLOC            uint32 = (1 << 1)   // Occupies memory during execution */
-	SHF_EXECINSTR        uint32 = (1 << 2)   // Executable
-	SHF_MERGE            uint32 = (1 << 4)   // Might be merged
-	SHF_STRINGS          uint32 = (1 << 5)   // Contains nul-terminated strings
-	SHF_INFO_LINK        uint32 = (1 << 6)   // `sh_info' contains SHT index
-	SHF_LINK_ORDER       uint32 = (1 << 7)   // Preserve order after combining
-	SHF_OS_NONCONFORMING uint32 = (1 << 8)   // Non-standard OS specific handling required
-	SHF_GROUP            uint32 = (1 << 9)   // Section is member of a group.
-	SHF_TLS              uint32 = (1 << 10)  // Section hold thread-local data.
-	SHF_COMPRESSED       uint32 = (1 << 11)  // Section with compressed data.
-	SHF_MASKOS           uint32 = 0x0ff00000 // OS-specific.
-	SHF_MASKPROC         uint32 = 0xf0000000 // Processor-specific
-	SHF_GNU_RETAIN       uint32 = (1 << 21)  // Not to be GCed by linker.
-	SHF_ORDERED          uint32 = (1 << 30)  // Special ordering requirement
-	SHF_EXCLUDE          uint32 = (1 << 31)  // Excluded unless referenced or allocated
+	// Legal values for sh_flags (section flags). These are Elf64_Xword values
+	// in the ELF64 ABI, even though the interesting bits all live in the low
+	// 32 bits today.
+	SHF_WRITE            uint64 = (1 << 0)   // Writable
+	SHF_ALLOC            uint64 = (1 << 1)   // Occupies memory during execution */
+	SHF_EXECINSTR        uint64 = (1 << 2)   // Executable
+	SHF_MERGE            uint64 = (1 << 4)   // Might be merged
+	SHF_STRINGS          uint64 = (1 << 5)   // Contains nul-terminated strings
+	SHF_INFO_LINK        uint64 = (1 << 6)   // `sh_info' contains SHT index
+	SHF_LINK_ORDER       uint64 = (1 << 7)   // Preserve order after combining
+	SHF_OS_NONCONFORMING uint64 = (1 << 8)   // Non-standard OS specific handling required
+	SHF_GROUP            uint64 = (1 << 9)   // Section is member of a group.
+	SHF_TLS              uint64 = (1 << 10)  // Section hold thread-local data.
+	SHF_COMPRESSED       uint64 = (1 << 11)  // Section with compressed data.
+	SHF_MASKOS           uint64 = 0x0ff00000 // OS-specific.
+	SHF_MASKPROC         uint64 = 0xf0000000 // Processor-specific
+	SHF_GNU_RETAIN       uint64 = (1 << 21)  // Not to be GCed by linker.
+	SHF_ORDERED          uint64 = (1 << 30)  // Special ordering requirement
+	SHF_EXCLUDE          uint64 = (1 << 31)  // Excluded unless referenced or allocated
 )
