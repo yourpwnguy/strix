@@ -15,6 +15,9 @@ const (
 	ELFDATA2LSB uint8 = 1
 	ELFDATA2MSB uint8 = 2
 
+	// Object file version (ei_version)
+	EV_CURRENT uint8 = 1
+
 	// OS/ABI (ei_osabi)
 	ELFOSABI_NONE       uint8 = 0
 	ELFOSABI_LINUX      uint8 = 3

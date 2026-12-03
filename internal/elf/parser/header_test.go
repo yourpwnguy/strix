@@ -12,6 +12,7 @@ func validHeader() []byte {
 	copy(data, "\x7fELF")
 	data[4] = types.ELFCLASS64
 	data[5] = types.ELFDATA2LSB
+	data[6] = types.EV_CURRENT
 	return data
 }
 
@@ -57,6 +58,15 @@ func TestParseELFHeader(t *testing.T) {
 		_, err := ParseELFHeader(data)
 		if err == nil || !strings.Contains(err.Error(), "Big endian") {
 			t.Fatalf("ParseELFHeader() error = %v, want a big endian error", err)
+		}
+	})
+
+	t.Run("bad version", func(t *testing.T) {
+		data := validHeader()
+		data[6] = 0
+		_, err := ParseELFHeader(data)
+		if err == nil || !strings.Contains(err.Error(), "version") {
+			t.Fatalf("ParseELFHeader() error = %v, want a version error", err)
 		}
 	})
 }
