@@ -133,7 +133,7 @@ There are several things that do not work or are not implemented yet.
 
 **ELF32 is not supported**: The entire codebase assumes 64-bit ELF structures. Adding ELF32 support would require either duplicating the parsing code with different struct definitions or using some kind of abstraction layer. Since I only work with 64-bit binaries, I have not prioritized this.
 
-**Big endian is not tested**: The parsing assumes little endian byte order. ELF files do specify their endianness in the header, but the code does not check or handle big endian files. If you try to parse a big endian ELF, you will get garbage values for multi-byte fields.
+**Big endian is not supported**: The parsing assumes little endian byte order. The parser checks the EI_DATA field and rejects big endian files with an error instead of decoding garbage values. Supporting them would mean byte-swapping every multi-byte field while parsing.
 
 **Non-Linux platforms are not supported**: The memory mapping code uses Linux syscalls directly. Porting to macOS would require using the mmap from syscall or x/sys/unix differently, and Windows would need a completely different approach using MapViewOfFile or similar.
 
