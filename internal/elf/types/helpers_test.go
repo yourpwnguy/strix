@@ -4,6 +4,7 @@ import "testing"
 
 func TestGetInterpreter(t *testing.T) {
 	interp := []byte("/lib64/ld-linux-x86-64.so.2\x00")
+	padded := []byte("/lib64/ld-linux-x86-64.so.2\x00padding")
 
 	tests := []struct {
 		name string
@@ -28,6 +29,12 @@ func TestGetInterpreter(t *testing.T) {
 			phdr: []Elf64_Phdr{{P_type: PT_INTERP, P_offset: 0, P_filesz: 1}},
 			data: []byte{0},
 			want: "<Empty interpreter>",
+		},
+		{
+			name: "padding after terminator",
+			phdr: []Elf64_Phdr{{P_type: PT_INTERP, P_offset: 0, P_filesz: uint64(len(padded))}},
+			data: padded,
+			want: "/lib64/ld-linux-x86-64.so.2",
 		},
 		{
 			name: "offset past end",

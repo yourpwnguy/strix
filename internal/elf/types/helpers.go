@@ -1,6 +1,7 @@
 package types
 
 import (
+	"bytes"
 	"fmt"
 	"strings"
 	"unsafe"
@@ -478,10 +479,11 @@ func GetInterpreter(ehdr *Elf64_Ehdr, phdr []Elf64_Phdr, data []byte) string {
 			return "<Invalid interpreter offset>"
 		}
 
-		// Strip null terminator
+		// The path is stored in a fixed-size segment, so the terminator is not
+		// always the last byte. Cut at the first NUL and ignore any padding.
 		interp := data[start:end]
-		if interp[len(interp)-1] == 0 {
-			interp = interp[:len(interp)-1]
+		if i := bytes.IndexByte(interp, 0); i >= 0 {
+			interp = interp[:i]
 		}
 
 		// A PT_INTERP segment that is only the null terminator is malformed,
