@@ -67,7 +67,7 @@ func PrintELFHeader(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr) {
 
 	// ELF Object file type
 	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Type:"))
-	sb.WriteString(ui.Yellow.Sprint(types.GetEType(ehdr.E_type, types.HasInterpreter(ehdr, phdr))))
+	sb.WriteString(ui.Yellow.Sprint(types.GetEType(ehdr.E_type, types.HasInterpreter(phdr))))
 	sb.WriteByte('\n')
 
 	// ELF Machine - Architecture Information

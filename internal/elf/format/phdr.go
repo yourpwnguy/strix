@@ -17,7 +17,7 @@ func PrintProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr [
 
 	// ELF Object Type
 	sb.WriteString(ui.Cyan.Sprintf("\n%s", "ELF Type: "))
-	sb.WriteString(ui.Green.Sprint(types.GetEType(ehdr.E_type, types.HasInterpreter(ehdr, phdr))))
+	sb.WriteString(ui.Green.Sprint(types.GetEType(ehdr.E_type, types.HasInterpreter(phdr))))
 	sb.WriteByte('\n')
 
 	// ELF Entry point virtual address
@@ -26,7 +26,7 @@ func PrintProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr [
 
 	// ELF Interpreter
 	sb.WriteString(ui.Cyan.Sprintf("%s", "Interpreter: "))
-	sb.WriteString(ui.Green.Sprint(types.GetInterpreter(ehdr, phdr, data)))
+	sb.WriteString(ui.Green.Sprint(types.GetInterpreter(phdr, data)))
 	sb.WriteString("\n\n")
 
 	// ELF Program headers count and offset

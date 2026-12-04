@@ -52,10 +52,21 @@ func TestGetInterpreter(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ehdr := &Elf64_Ehdr{E_phnum: uint16(len(tt.phdr))}
-			if got := GetInterpreter(ehdr, tt.phdr, tt.data); got != tt.want {
+			if got := GetInterpreter(tt.phdr, tt.data); got != tt.want {
 				t.Fatalf("GetInterpreter() = %q, want %q", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestHasInterpreter(t *testing.T) {
+	if HasInterpreter(nil) {
+		t.Fatal("HasInterpreter(nil) = true, want false")
+	}
+	if HasInterpreter([]Elf64_Phdr{{P_type: PT_LOAD}}) {
+		t.Fatal("HasInterpreter() = true without a PT_INTERP segment")
+	}
+	if !HasInterpreter([]Elf64_Phdr{{P_type: PT_LOAD}, {P_type: PT_INTERP}}) {
+		t.Fatal("HasInterpreter() = false with a PT_INTERP segment")
 	}
 }

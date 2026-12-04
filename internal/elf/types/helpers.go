@@ -82,15 +82,20 @@ func GetEType(e_type uint16, hasInterp bool) string {
 	}
 }
 
-// HasInterpreter checks if any program header has PT_INTERP type.
-// TODO: make this check fall into GetInterpreter
-func HasInterpreter(ehdr *Elf64_Ehdr, phdr []Elf64_Phdr) bool {
-	for i := uint16(0); i < ehdr.E_phnum; i++ {
+// findInterpreter returns the index of the PT_INTERP program header, or -1
+// when the file has no interpreter.
+func findInterpreter(phdr []Elf64_Phdr) int {
+	for i := range phdr {
 		if phdr[i].P_type == PT_INTERP {
-			return true
+			return i
 		}
 	}
-	return false
+	return -1
+}
+
+// HasInterpreter reports whether any program header is PT_INTERP.
+func HasInterpreter(phdr []Elf64_Phdr) bool {
+	return findInterpreter(phdr) >= 0
 }
 
 // GetEMachine returns a human-readable string representation of the e_machine field,
@@ -467,36 +472,34 @@ func GetEMachine(e_machine uint16) string {
 // GetInterpreter returns the program interpreter path from the PT_INTERP
 // segment. A missing or out-of-range segment gets a placeholder instead of a
 // panic.
-func GetInterpreter(ehdr *Elf64_Ehdr, phdr []Elf64_Phdr, data []byte) string {
-	for i := uint16(0); i < ehdr.E_phnum; i++ {
-		if phdr[i].P_type != PT_INTERP {
-			continue
-		}
-		start := phdr[i].P_offset
-		end := start + phdr[i].P_filesz
-
-		if end > uint64(len(data)) || start >= end {
-			return "<Invalid interpreter offset>"
-		}
-
-		// The path is stored in a fixed-size segment, so the terminator is not
-		// always the last byte. Cut at the first NUL and ignore any padding.
-		interp := data[start:end]
-		if i := bytes.IndexByte(interp, 0); i >= 0 {
-			interp = interp[:i]
-		}
-
-		// A PT_INTERP segment that is only the null terminator is malformed,
-		// but it still reaches this point. Don't take &interp[0] on an empty
-		// slice.
-		if len(interp) == 0 {
-			return "<Empty interpreter>"
-		}
-
-		return unsafe.String(&interp[0], len(interp))
+func GetInterpreter(phdr []Elf64_Phdr, data []byte) string {
+	i := findInterpreter(phdr)
+	if i < 0 {
+		return "<Interpreter not available>"
 	}
 
-	return "<Interpreter not available>"
+	start := phdr[i].P_offset
+	end := start + phdr[i].P_filesz
+
+	if end > uint64(len(data)) || start >= end {
+		return "<Invalid interpreter offset>"
+	}
+
+	// The path is stored in a fixed-size segment, so the terminator is not
+	// always the last byte. Cut at the first NUL and ignore any padding.
+	interp := data[start:end]
+	if nul := bytes.IndexByte(interp, 0); nul >= 0 {
+		interp = interp[:nul]
+	}
+
+	// A PT_INTERP segment that is only the null terminator is malformed,
+	// but it still reaches this point. Don't take &interp[0] on an empty
+	// slice.
+	if len(interp) == 0 {
+		return "<Empty interpreter>"
+	}
+
+	return unsafe.String(&interp[0], len(interp))
 }
 
 // GetPType returns a human-readable string for the program header type (p_type field).
