@@ -34,5 +34,10 @@ func ParseELFHeader(data []byte) (*types.Elf64_Ehdr, error) {
 		return nil, fmt.Errorf("unsupported ELF version: %d", data[6])
 	}
 
-	return unsafe.CastHeader(data), nil
+	hdr := unsafe.CastHeader(data)
+	if hdr.E_version != uint32(types.EV_CURRENT) {
+		return nil, fmt.Errorf("unsupported object version: %#x", hdr.E_version)
+	}
+
+	return hdr, nil
 }

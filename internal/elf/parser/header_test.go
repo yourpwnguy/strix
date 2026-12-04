@@ -13,6 +13,7 @@ func validHeader() []byte {
 	data[4] = types.ELFCLASS64
 	data[5] = types.ELFDATA2LSB
 	data[6] = types.EV_CURRENT
+	data[20] = types.EV_CURRENT
 	return data
 }
 
@@ -67,6 +68,15 @@ func TestParseELFHeader(t *testing.T) {
 		_, err := ParseELFHeader(data)
 		if err == nil || !strings.Contains(err.Error(), "version") {
 			t.Fatalf("ParseELFHeader() error = %v, want a version error", err)
+		}
+	})
+
+	t.Run("bad object version", func(t *testing.T) {
+		data := validHeader()
+		data[20] = 2
+		_, err := ParseELFHeader(data)
+		if err == nil || !strings.Contains(err.Error(), "object version") {
+			t.Fatalf("ParseELFHeader() error = %v, want an object version error", err)
 		}
 	})
 }
