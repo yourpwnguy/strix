@@ -14,6 +14,7 @@ func validHeader() []byte {
 	data[5] = types.ELFDATA2LSB
 	data[6] = types.EV_CURRENT
 	data[20] = types.EV_CURRENT
+	data[52] = 64
 	return data
 }
 
@@ -77,6 +78,15 @@ func TestParseELFHeader(t *testing.T) {
 		_, err := ParseELFHeader(data)
 		if err == nil || !strings.Contains(err.Error(), "object version") {
 			t.Fatalf("ParseELFHeader() error = %v, want an object version error", err)
+		}
+	})
+
+	t.Run("bad header size", func(t *testing.T) {
+		data := validHeader()
+		data[52] = 0
+		_, err := ParseELFHeader(data)
+		if err == nil || !strings.Contains(err.Error(), "header size") {
+			t.Fatalf("ParseELFHeader() error = %v, want a header size error", err)
 		}
 	})
 }

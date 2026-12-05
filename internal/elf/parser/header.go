@@ -7,9 +7,13 @@ import (
 	"github.com/yourpwnguy/strix/internal/unsafe"
 )
 
+// elf64EhdrSize is sizeof(Elf64_Ehdr) from the ELF64 ABI.
+const elf64EhdrSize = 64
+
 // ParseELFHeader validates and parses the ELF64 header from the provided byte slice.
-// Returns an error if the magic number is invalid, the data is too small, or the
-// file is not a current-version 64-bit little-endian ELF.
+// Returns an error if the magic number is invalid, the data is too small, the file
+// is not a current-version 64-bit little-endian ELF, or the header size field does
+// not match the ABI.
 func ParseELFHeader(data []byte) (*types.Elf64_Ehdr, error) {
 	if !unsafe.HasMinimumSize(data) {
 		return nil, fmt.Errorf("file too small to be ELF: %d bytes", len(data))
@@ -37,6 +41,10 @@ func ParseELFHeader(data []byte) (*types.Elf64_Ehdr, error) {
 	hdr := unsafe.CastHeader(data)
 	if hdr.E_version != uint32(types.EV_CURRENT) {
 		return nil, fmt.Errorf("unsupported object version: %#x", hdr.E_version)
+	}
+
+	if hdr.E_ehsize != elf64EhdrSize {
+		return nil, fmt.Errorf("unexpected ELF header size: %d", hdr.E_ehsize)
 	}
 
 	return hdr, nil
