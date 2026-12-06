@@ -769,7 +769,10 @@ func GetShFlagsString(shFlags uint64) string {
 	if shFlags&SHF_MASKOS != 0 && shFlags&SHF_GNU_RETAIN == 0 {
 		sb.WriteByte('o')
 	}
-	if shFlags&SHF_MASKPROC != 0 {
+
+	// SHF_EXCLUDE also sits inside SHF_MASKPROC, but readelf prints it as E
+	// without the generic processor-specific flag, so mask it out here.
+	if shFlags&SHF_MASKPROC&^SHF_EXCLUDE != 0 {
 		sb.WriteByte('p')
 	}
 
