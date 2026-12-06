@@ -7,7 +7,7 @@ import (
 	"github.com/yourpwnguy/strix/internal/ui"
 )
 
-// Reepresets the default version
+// Version is the build version, set at link time with -ldflags.
 var Version string = "dev"
 
 var rootCmd = &cobra.Command{
@@ -17,6 +17,7 @@ var rootCmd = &cobra.Command{
 	SilenceUsage: true,
 }
 
+// Execute runs the root command and exits with status 1 when a command fails.
 func Execute() {
 	if err := rootCmd.Execute(); err != nil {
 		os.Exit(1)
