@@ -8,6 +8,8 @@ import (
 	"github.com/yourpwnguy/strix/internal/ui"
 )
 
+// PrintSectionHeaders displays the section header table, resolving each name
+// through the section string table.
 func PrintSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data []byte) {
 	var sb strings.Builder
 
