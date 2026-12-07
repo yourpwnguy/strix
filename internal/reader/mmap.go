@@ -71,22 +71,29 @@ func (m *MmapReader) Size() int64 {
 	return m.size
 }
 
-// Close unlocks the pages in memory, unmap the memory, and close the file handle
+// Close releases the mapping and file handle. It returns the first cleanup
+// error, and is safe to call more than once.
 func (m *MmapReader) Close() error {
-	if m.data == nil {
-		return nil
+	var err error
+
+	if m.data != nil {
+		// Mlock is best effort in Open, so a failed Munlock is not fatal.
+		_ = syscall.Munlock(m.data)
+		if unmapErr := syscall.Munmap(m.data); unmapErr != nil {
+			err = fmt.Errorf("munmap: %w", unmapErr)
+		}
+		m.data = nil
+		m.size = 0
 	}
 
-	_ = syscall.Munlock(m.data)
-	_ = syscall.Munmap(m.data)
-	m.data = nil
-
 	if m.f != nil {
-		m.f.Close()
+		if closeErr := m.f.Close(); closeErr != nil && err == nil {
+			err = fmt.Errorf("close: %w", closeErr)
+		}
 		m.f = nil
 	}
 
-	return nil
+	return err
 }
 
 // Compile-Time Interface Check
