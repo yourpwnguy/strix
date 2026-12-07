@@ -27,5 +27,10 @@ func ParseSectionHeaders(data []byte, ehdr *types.Elf64_Ehdr) ([]types.Elf64_Shd
 		)
 	}
 
+	// E_shstrndx may be SHN_UNDEF when the file has no section names.
+	if ehdr.E_shstrndx != types.SHN_UNDEF && ehdr.E_shstrndx >= ehdr.E_shnum {
+		return nil, fmt.Errorf("section name table index out of range: %d", ehdr.E_shstrndx)
+	}
+
 	return unsafe.CastSectionHeaders(data, ehdr.E_shnum, ehdr.E_shoff), nil
 }
