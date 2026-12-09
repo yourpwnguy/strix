@@ -588,7 +588,19 @@ func GetPFlags(p_flags uint32) string {
 	return sb.String()
 }
 
-// sectionInSegment reports whether a section belongs inside a segment.
+// rangeFits reports whether [addr, addr+size) fits inside [base, base+limit).
+// It compares the offset and size separately so the addition cannot wrap for
+// huge malformed values.
+func rangeFits(addr, size, base, limit uint64) bool {
+	if addr < base {
+		return false
+	}
+
+	offset := addr - base
+	return offset <= limit && size <= limit-offset
+}
+
+// SectionInSegment reports whether a section belongs inside a segment.
 // It handles special cases: TLS sections, NOBITS (.bss), and non-loaded sections.
 func SectionInSegment(sh Elf64_Shdr, ph Elf64_Phdr) bool {
 	sectionTLS := sh.Sh_flags&SHF_TLS != 0
@@ -605,11 +617,11 @@ func SectionInSegment(sh Elf64_Shdr, ph Elf64_Phdr) bool {
 
 	// NOBITS or TLS: use virtual address range
 	if sh.Sh_type == SHT_NOBITS || sectionTLS {
-		return sh.Sh_addr >= ph.P_vaddr && sh.Sh_addr+sh.Sh_size <= ph.P_vaddr+ph.P_memsz
+		return rangeFits(sh.Sh_addr, sh.Sh_size, ph.P_vaddr, ph.P_memsz)
 	}
 
 	// Normal: use file offset range
-	return sh.Sh_offset >= ph.P_offset && sh.Sh_offset+sh.Sh_size <= ph.P_offset+ph.P_filesz
+	return rangeFits(sh.Sh_offset, sh.Sh_size, ph.P_offset, ph.P_filesz)
 }
 
 // Cstring extracts a null-terminated string from a byte table at the given offset.
