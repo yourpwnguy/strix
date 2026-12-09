@@ -51,12 +51,21 @@ func Open(path string) (*ELFParser, error) {
 	return p, nil
 }
 
-// Close releases all resources held by the parser, including the underlying reader.
+// Close releases all resources held by the parser and clears cached results, so
+// later calls cannot return pointers into unmapped memory.
 func (p *ELFParser) Close() error {
+	var err error
 	if p.reader != nil {
-		return p.reader.Close()
+		err = p.reader.Close()
+		p.reader = nil
 	}
-	return nil
+
+	p.data = nil
+	p.ehdr = nil
+	p.phdr = nil
+	p.shdr = nil
+
+	return err
 }
 
 // Header returns the ELF64 header. Results are cached after the first call.
