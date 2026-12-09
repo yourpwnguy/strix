@@ -1,6 +1,7 @@
 BINARY := strix
 BUILD_DIR := bin
 MODULE := github.com/yourpwnguy/strix
+GOPATH := $(shell go env GOPATH)
 
 VERSION := $(shell git describe --tags --dirty --always 2>/dev/null || echo dev)
 
@@ -18,11 +19,12 @@ run: build
 	@./$(BUILD_DIR)/$(BINARY)
 
 install: build
-	@cp $(BUILD_DIR)/$(BINARY) $(GOPATH)/bin/ 2>/dev/null || cp $(BUILD_DIR)/$(BINARY) $(HOME)/go/bin/
+	@mkdir -p $(GOPATH)/bin
+	@cp $(BUILD_DIR)/$(BINARY) $(GOPATH)/bin/
 	@echo "✓ Installed"
 
 uninstall:
-	@rm -f $(GOPATH)/bin/$(BINARY) $(HOME)/go/bin/$(BINARY)
+	@rm -f $(GOPATH)/bin/$(BINARY)
 	@echo "✓ Uninstalled"
 
 clean:
