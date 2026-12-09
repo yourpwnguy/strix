@@ -12,7 +12,7 @@ import (
 // phdrCmd displays ELF program headers with colored output.
 // Program headers describe segments for runtime loading (PT_LOAD, PT_DYNAMIC, etc).
 var phdrCmd = &cobra.Command{
-	Use:     "phdr [file]",
+	Use:     "phdr <file>",
 	Short:   "Display program headers from an ELF file",
 	Example: "strix phdr /bin/ls",
 	Args:    cobra.ExactArgs(1),

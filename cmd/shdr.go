@@ -10,7 +10,7 @@ import (
 )
 
 var shdrCmd = &cobra.Command{
-	Use:   "shdr [file]",
+	Use:   "shdr <file>",
 	Short: "Display section headers from an ELF file",
 	Long:  "Parse and display the section headers from a given ELF file in a structured and colorized format.",
 	Args:  cobra.ExactArgs(1),
