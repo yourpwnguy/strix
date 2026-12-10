@@ -26,19 +26,19 @@ var shdrCmd = &cobra.Command{
 		}
 		defer elfParser.Close()
 
-		// Getting initiliased ELF Header
+		// Parse the ELF header.
 		ehdr, err := elfParser.ELFHeader()
 		if err != nil {
 			return err
 		}
 
-		// Getting initiliased ELF Header
+		// Parse the section headers.
 		shdr, err := elfParser.SectionHeaders()
 		if err != nil {
 			return err
 		}
 
-		// Pretty Print the ELF Header
+		// Pretty print the section headers.
 		format.PrintSectionHeaders(ehdr, shdr, elfParser.Data())
 		return nil
 	},

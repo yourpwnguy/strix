@@ -27,7 +27,7 @@ var infoCmd = &cobra.Command{
 		}
 		defer elfParser.Close()
 
-		// Getting initiliased ELF Header
+		// Parse the ELF header.
 		hdr, err := elfParser.ELFHeader()
 		if err != nil {
 			return err
@@ -38,7 +38,7 @@ var infoCmd = &cobra.Command{
 			return err
 		}
 
-		// Pretty Print the ELF Header
+		// Pretty print the ELF header.
 		format.PrintELFHeader(hdr, phdr)
 		return nil
 	},
