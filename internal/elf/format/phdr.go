@@ -24,10 +24,13 @@ func PrintProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr [
 	sb.WriteString(ui.Cyan.Sprintf("%s", "Entry: "))
 	sb.WriteString(ui.Green.Sprintf("%#016x\n", ehdr.E_entry))
 
-	// ELF Interpreter
-	sb.WriteString(ui.Cyan.Sprintf("%s", "Interpreter: "))
-	sb.WriteString(ui.Green.Sprint(types.GetInterpreter(phdr, data)))
-	sb.WriteString("\n\n")
+	// ELF Interpreter. Files without a PT_INTERP segment have no path to show.
+	if types.HasInterpreter(phdr) {
+		sb.WriteString(ui.Cyan.Sprintf("%s", "Interpreter: "))
+		sb.WriteString(ui.Green.Sprint(types.GetInterpreter(phdr, data)))
+		sb.WriteByte('\n')
+	}
+	sb.WriteByte('\n')
 
 	// ELF Program headers count and offset
 	sb.WriteString(ui.Cyan.Sprintf("%s", "Program Headers: "))
