@@ -9,8 +9,8 @@ import (
 	"github.com/yourpwnguy/strix/internal/elf/format"
 )
 
-// infoCmd displays ELF headers with colored output.
-var infoCmd = &cobra.Command{
+// ehdrCmd displays ELF headers with colored output.
+var ehdrCmd = &cobra.Command{
 	Use:     "ehdr <file>",
 	Short:   "Display complete ELF information from an ELF file",
 	Example: "strix ehdr /bin/ls",
