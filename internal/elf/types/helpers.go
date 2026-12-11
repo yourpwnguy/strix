@@ -560,7 +560,8 @@ func GetPType(p_type uint32) string {
 	return fmt.Sprintf("<Unknown: 0x%x>", p_type)
 }
 
-// Getter for retrieving segment flags (p_flags)
+// GetPFlags returns the segment permission flags in readelf's short form,
+// with a column for each bit so the table rows stay aligned.
 func GetPFlags(p_flags uint32) string {
 	var sb strings.Builder
 
