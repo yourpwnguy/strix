@@ -32,6 +32,13 @@ func PrintProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr [
 	}
 	sb.WriteByte('\n')
 
+	// Nothing else to show when the file has no program headers.
+	if len(phdr) == 0 {
+		sb.WriteString(ui.Yellow.Sprint("There are no program headers in this file.\n"))
+		fmt.Print(sb.String())
+		return
+	}
+
 	// ELF Program headers count and offset
 	sb.WriteString(ui.Cyan.Sprintf("%s", "Program Headers: "))
 	sb.WriteString(ui.Green.Sprintf("%d entries ", ehdr.E_phnum))
