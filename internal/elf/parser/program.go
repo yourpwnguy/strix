@@ -20,6 +20,10 @@ func ParseProgramHeaders(data []byte, ehdr *types.Elf64_Ehdr) ([]types.Elf64_Phd
 		return nil, fmt.Errorf("unexpected program header entry size: %d", ehdr.E_phentsize)
 	}
 
+	if ehdr.E_phoff < elf64EhdrSize {
+		return nil, fmt.Errorf("program header table overlaps the ELF header: offset %#x", ehdr.E_phoff)
+	}
+
 	if !tableFits(data, ehdr.E_phoff, ehdr.E_phnum, ehdr.E_phentsize) {
 		return nil, fmt.Errorf("program header table out of bounds: offset %#x, %d entries",
 			ehdr.E_phoff,
