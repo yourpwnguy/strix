@@ -58,7 +58,7 @@ func TestParseELFHeader(t *testing.T) {
 		data := validHeader()
 		data[5] = types.ELFDATA2MSB
 		_, err := ParseELFHeader(data)
-		if err == nil || !strings.Contains(err.Error(), "Big endian") {
+		if err == nil || !strings.Contains(err.Error(), "big endian") {
 			t.Fatalf("ParseELFHeader() error = %v, want a big endian error", err)
 		}
 	})

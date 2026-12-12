@@ -27,9 +27,9 @@ func GetEiClass(ei_class uint8) string {
 func GetEiData(ei_data uint8) string {
 	switch ei_data {
 	case ELFDATA2LSB:
-		return "2's complement, Little endian"
+		return "2's complement, little endian"
 	case ELFDATA2MSB:
-		return "2's complement, Big endian"
+		return "2's complement, big endian"
 	default:
 		return "<Unknown>"
 	}
