@@ -20,6 +20,10 @@ func ParseSectionHeaders(data []byte, ehdr *types.Elf64_Ehdr) ([]types.Elf64_Shd
 		return nil, fmt.Errorf("unexpected section header entry size: %d", ehdr.E_shentsize)
 	}
 
+	if ehdr.E_shoff < elf64EhdrSize {
+		return nil, fmt.Errorf("section header table overlaps the ELF header: offset %#x", ehdr.E_shoff)
+	}
+
 	if !tableFits(data, ehdr.E_shoff, ehdr.E_shnum, ehdr.E_shentsize) {
 		return nil, fmt.Errorf("section header table out of bounds: offset %#x, %d entries",
 			ehdr.E_shoff,
