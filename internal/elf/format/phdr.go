@@ -104,7 +104,7 @@ func printSectionMapping(sb *strings.Builder, ehdr *types.Elf64_Ehdr, phdr []typ
 		return
 	}
 
-	sb.WriteString(ui.Cyan.Sprint("\nSection to Segment Mapping:\n"))
+	sb.WriteString(ui.Cyan.Sprint("\nSection to Segment mapping:\n"))
 	sb.WriteString(ui.Magenta.Sprint(" Segment", " Sections...\n"))
 
 	for i, ph := range phdr {
