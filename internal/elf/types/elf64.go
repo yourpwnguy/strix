@@ -37,8 +37,8 @@ type (
 	Elf64_Versym = uint32
 )
 
-// Representing ELF identification
-type e_ident_t struct {
+// EIdent represents the ELF identification bytes at the start of the header.
+type EIdent struct {
 	FileIdn       [4]uint8 // Magic bytes
 	Ei_class      uint8    // ELF Class (32/64 bits)
 	Ei_data       uint8    // ELF Data encoding (LSB/MSB)
@@ -50,7 +50,7 @@ type e_ident_t struct {
 
 // Representing ELF Header for 64 Bit Executables
 type Elf64_Ehdr struct {
-	E_ident     e_ident_t  // Contains magic number and basic information about the ELF
+	E_ident     EIdent     // Contains magic number and basic information about the ELF
 	E_type      Elf64_Half // Object file type
 	E_machine   Elf64_Half // Architecture
 	E_version   Elf64_Word // Object file version
