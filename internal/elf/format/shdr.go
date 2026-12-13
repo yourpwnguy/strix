@@ -23,6 +23,13 @@ func PrintSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data [
 	sb.WriteString(ui.Yellow.Sprintf("offset %#x", ehdr.E_shoff))
 	sb.WriteString(")\n\n")
 
+	// Nothing else to show when the file has no section headers.
+	if len(shdr) == 0 {
+		sb.WriteString(ui.Yellow.Sprint("There are no section headers in this file.\n"))
+		fmt.Print(sb.String())
+		return
+	}
+
 	sb.WriteString(
 		ui.Magenta.Sprintf("%-7s%-24s%-16s%-19s%-12s%-12s%-10s%-8s%s\n",
 			"",
