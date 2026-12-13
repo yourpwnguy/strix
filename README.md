@@ -181,5 +181,3 @@ Also most of the obvious names for ELF tools were already taken on GitHub and I 
 ## Contributing
 
 If you want to contribute, feel free to open issues for bugs or feature requests. Pull requests are welcome for fixes and new features.
-
-One important thing: Do not submit AI generated code. I can tell when code is written by ChatGPT or Copilot versus written by a human who understands what they are doing. If you want to contribute, actually understand the problem and write the code yourself. Use AI to learn concepts if you want, but the code you submit should be yours.
