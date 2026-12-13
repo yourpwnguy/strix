@@ -36,4 +36,12 @@ func TestParseSectionHeaders(t *testing.T) {
 			t.Fatalf("ParseSectionHeaders() error = %v, want an index error", err)
 		}
 	})
+
+	t.Run("extended name table index", func(t *testing.T) {
+		ehdr := &types.Elf64_Ehdr{E_shnum: 1, E_shentsize: 64, E_shoff: 64, E_shstrndx: types.SHN_XINDEX}
+		_, err := ParseSectionHeaders(data, ehdr)
+		if err == nil || !strings.Contains(err.Error(), "extended") {
+			t.Fatalf("ParseSectionHeaders() error = %v, want an extended index error", err)
+		}
+	})
 }

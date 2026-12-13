@@ -304,7 +304,8 @@ const (
 	SHT_HIUSER         uint32 = 0x8fffffff /* End of application-specific */
 
 	// Special section index values
-	SHN_UNDEF uint16 = 0 /* Undefined section */
+	SHN_UNDEF  uint16 = 0      /* Undefined section */
+	SHN_XINDEX uint16 = 0xffff /* Extended section index */
 
 	// Legal values for sh_flags (section flags). These are Elf64_Xword values
 	// in the ELF64 ABI, even though the interesting bits all live in the low
