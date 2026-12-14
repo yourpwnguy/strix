@@ -17,7 +17,7 @@ func ParseSectionHeaders(data []byte, ehdr *types.Elf64_Ehdr) ([]types.Elf64_Shd
 	}
 
 	if ehdr.E_shentsize != elf64ShdrSize {
-		return nil, fmt.Errorf("unexpected section header entry size: %d", ehdr.E_shentsize)
+		return nil, fmt.Errorf("unexpected section header entry size: %d (want %d)", ehdr.E_shentsize, elf64ShdrSize)
 	}
 
 	if ehdr.E_shoff < elf64EhdrSize {

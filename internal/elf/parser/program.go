@@ -17,7 +17,7 @@ func ParseProgramHeaders(data []byte, ehdr *types.Elf64_Ehdr) ([]types.Elf64_Phd
 	}
 
 	if ehdr.E_phentsize != elf64PhdrSize {
-		return nil, fmt.Errorf("unexpected program header entry size: %d", ehdr.E_phentsize)
+		return nil, fmt.Errorf("unexpected program header entry size: %d (want %d)", ehdr.E_phentsize, elf64PhdrSize)
 	}
 
 	if ehdr.E_phoff < elf64EhdrSize {
