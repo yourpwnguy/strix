@@ -21,12 +21,12 @@ func PrintProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr [
 	sb.WriteByte('\n')
 
 	// ELF Entry point virtual address
-	sb.WriteString(ui.Cyan.Sprintf("%s", "Entry: "))
+	sb.WriteString(ui.Cyan.Sprint("Entry: "))
 	sb.WriteString(ui.Green.Sprintf("%#016x\n", ehdr.E_entry))
 
 	// ELF Interpreter. Files without a PT_INTERP segment have no path to show.
 	if types.HasInterpreter(phdr) {
-		sb.WriteString(ui.Cyan.Sprintf("%s", "Interpreter: "))
+		sb.WriteString(ui.Cyan.Sprint("Interpreter: "))
 		sb.WriteString(ui.Green.Sprint(types.GetInterpreter(phdr, data)))
 		sb.WriteByte('\n')
 	}
@@ -40,7 +40,7 @@ func PrintProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr [
 	}
 
 	// ELF Program headers count and offset
-	sb.WriteString(ui.Cyan.Sprintf("%s", "Program Headers: "))
+	sb.WriteString(ui.Cyan.Sprint("Program Headers: "))
 	sb.WriteString(ui.Green.Sprintf("%d entries ", ehdr.E_phnum))
 	sb.WriteString("(")
 	sb.WriteString(ui.Yellow.Sprintf("offset %#x", ehdr.E_phoff))
