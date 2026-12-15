@@ -72,6 +72,8 @@ Currently this only works on Linux. The memory mapping code uses Linux-specific 
 
 Strix has separate subcommands for different types of ELF information. Each command takes a path to an ELF binary as its argument.
 
+Colors are enabled automatically on a terminal and disabled when output is piped. Use `--no-color` or set `NO_COLOR` to force plain text.
+
 ### ELF Header
 
 The ehdr command shows the main ELF header. This includes basic information like the file class, architecture, entry point address, and the locations and sizes of the program and section header tables.
