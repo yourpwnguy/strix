@@ -9,6 +9,7 @@ import (
 	"github.com/yourpwnguy/strix/internal/elf/format"
 )
 
+// shdrCmd displays ELF section headers with colored output.
 var shdrCmd = &cobra.Command{
 	Use:   "shdr <file>",
 	Short: "Display section headers from an ELF file",
