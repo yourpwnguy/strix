@@ -12,7 +12,7 @@ import (
 // ehdrCmd displays ELF headers with colored output.
 var ehdrCmd = &cobra.Command{
 	Use:     "ehdr <file>",
-	Short:   "Display complete ELF information from an ELF file",
+	Short:   "Display the ELF header from an ELF file",
 	Example: "strix ehdr /bin/ls",
 	Args:    cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
