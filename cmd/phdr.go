@@ -44,9 +44,6 @@ var phdrCmd = &cobra.Command{
 		}
 
 		// Pretty print the program headers.
-		// Maybe I shoudn't pass it like this instead bind this into a struct
-		// TODO: Make elf a type and implement a one pass parsing function
-		// TODO: Can we make a formatter interface, could use text or json
 		format.PrintProgramHeaders(ehdr, phdr, shdr, elfParser.Data())
 		return nil
 	},
