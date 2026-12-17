@@ -42,6 +42,13 @@ func TestOpenErrors(t *testing.T) {
 		}
 	})
 
+	t.Run("directory", func(t *testing.T) {
+		_, err := Open(t.TempDir())
+		if err == nil || !strings.Contains(err.Error(), "regular file") {
+			t.Fatalf("Open() error = %v, want a regular file error", err)
+		}
+	})
+
 	t.Run("empty file", func(t *testing.T) {
 		path := filepath.Join(t.TempDir(), "empty")
 		if err := os.WriteFile(path, nil, 0o644); err != nil {

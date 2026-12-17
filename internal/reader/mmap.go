@@ -27,6 +27,11 @@ func Open(path string) (*MmapReader, error) {
 		return nil, fmt.Errorf("stat: %w", err)
 	}
 
+	if !fi.Mode().IsRegular() {
+		f.Close()
+		return nil, fmt.Errorf("not a regular file: %s", path)
+	}
+
 	// Size validation
 	size := fi.Size()
 	if size == 0 {
