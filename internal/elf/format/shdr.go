@@ -17,7 +17,7 @@ func PrintSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data [
 	sb.Grow(2048 + int(ehdr.E_shnum)*200)
 
 	// Section headers count and offset
-	sb.WriteString(ui.Cyan.Sprintf("\n%s", "Section Headers: "))
+	sb.WriteString(ui.Cyan.Sprint("\nSection Headers: "))
 	sb.WriteString(ui.Green.Sprintf("%d entries ", ehdr.E_shnum))
 	sb.WriteString("(")
 	sb.WriteString(ui.Yellow.Sprintf("offset %#x", ehdr.E_shoff))

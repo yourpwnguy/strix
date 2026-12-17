@@ -16,7 +16,7 @@ func PrintProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr [
 	sb.Grow(2048 + int(ehdr.E_phnum)*200)
 
 	// ELF Object Type
-	sb.WriteString(ui.Cyan.Sprintf("\n%s", "ELF Type: "))
+	sb.WriteString(ui.Cyan.Sprint("\nELF Type: "))
 	sb.WriteString(ui.Green.Sprint(types.GetEType(ehdr.E_type, types.HasInterpreter(phdr))))
 	sb.WriteByte('\n')
 
