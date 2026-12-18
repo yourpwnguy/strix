@@ -127,7 +127,15 @@ This means if you only want to look at the ELF header, the parser does not waste
 
 ## Performance
 
-I will update this section soon with the benchmarks.
+The header parsers validate and cast in place, so they do not allocate. These numbers come from `go test ./internal/elf/parser -bench . -benchmem` on an AMD Ryzen 5 4600H with Go 1.25.3:
+
+| Benchmark | Time | Allocations |
+| --- | --- | --- |
+| `ParseELFHeader` | ~3.3 ns/op | 0 |
+| `ParseProgramHeaders` (15 entries) | ~3.1 ns/op | 0 |
+| `ParseSectionHeaders` (29 entries) | ~4.1 ns/op | 0 |
+
+These timings only cover the validation and cast steps. They do not include process startup or output formatting.
 
 ## Current Limitations
 
