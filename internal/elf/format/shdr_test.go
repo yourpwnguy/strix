@@ -1,0 +1,59 @@
+package format
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/yourpwnguy/strix/internal/elf/types"
+)
+
+func TestFormatSectionHeaders(t *testing.T) {
+	disableColor(t)
+
+	t.Run("no sections", func(t *testing.T) {
+		out := formatSectionHeaders(&types.Elf64_Ehdr{}, nil, nil)
+		if !strings.Contains(out, "There are no section headers in this file.") {
+			t.Fatalf("formatSectionHeaders() missing no-sections notice:\n%s", out)
+		}
+		if strings.Contains(out, "Name") {
+			t.Fatalf("formatSectionHeaders() printed the column headings with no rows:\n%s", out)
+		}
+	})
+
+	t.Run("with sections", func(t *testing.T) {
+		names := []byte("\x00.text\x00")
+		ehdr := &types.Elf64_Ehdr{E_shnum: 3, E_shoff: 0x200, E_shstrndx: 1}
+		shdr := []types.Elf64_Shdr{
+			{},
+			{Sh_type: types.SHT_STRTAB, Sh_size: uint64(len(names))},
+			{
+				Sh_name:      1,
+				Sh_type:      types.SHT_PROGBITS,
+				Sh_flags:     types.SHF_ALLOC | types.SHF_EXECINSTR,
+				Sh_addr:      0x1000,
+				Sh_offset:    0x10,
+				Sh_size:      0x20,
+				Sh_entsize:   0x18,
+				Sh_addralign: 4,
+			},
+		}
+
+		out := formatSectionHeaders(ehdr, shdr, names)
+		for _, want := range []string{
+			"Section Headers: 3 entries (offset 0x200)",
+			"EntSize",
+			".text",
+			"PROGBITS",
+			"0x0000000000001000",
+			"0x00000010",
+			"0x00000020",
+			"0x0018",
+			"AX",
+			"0x0004",
+		} {
+			if !strings.Contains(out, want) {
+				t.Errorf("formatSectionHeaders() missing %q\noutput:\n%s", want, out)
+			}
+		}
+	})
+}
