@@ -10,6 +10,11 @@ import (
 
 // PrintProgramHeaders displays the program header table in a formatted layout.
 func PrintProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr []types.Elf64_Shdr, data []byte) {
+	fmt.Print(formatProgramHeaders(ehdr, phdr, shdr, data))
+}
+
+// formatProgramHeaders builds the program header output.
+func formatProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr []types.Elf64_Shdr, data []byte) string {
 	var sb strings.Builder
 
 	// Basic estimation
@@ -35,8 +40,7 @@ func PrintProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr [
 	// Nothing else to show when the file has no program headers.
 	if len(phdr) == 0 {
 		sb.WriteString(ui.Yellow.Sprint("There are no program headers in this file.\n"))
-		fmt.Print(sb.String())
-		return
+		return sb.String()
 	}
 
 	// ELF Program headers count and offset
@@ -92,7 +96,7 @@ func PrintProgramHeaders(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr, shdr [
 		data,
 	)
 
-	fmt.Print(sb.String())
+	return sb.String()
 }
 
 // printSectionMapping prints which sections belong to each program segment.

@@ -11,6 +11,11 @@ import (
 // PrintSectionHeaders displays the section header table, resolving each name
 // through the section string table.
 func PrintSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data []byte) {
+	fmt.Print(formatSectionHeaders(ehdr, shdr, data))
+}
+
+// formatSectionHeaders builds the section header output.
+func formatSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data []byte) string {
 	var sb strings.Builder
 
 	// Taking estimation
@@ -26,8 +31,7 @@ func PrintSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data [
 	// Nothing else to show when the file has no section headers.
 	if len(shdr) == 0 {
 		sb.WriteString(ui.Yellow.Sprint("There are no section headers in this file.\n"))
-		fmt.Print(sb.String())
-		return
+		return sb.String()
 	}
 
 	sb.WriteString(
@@ -60,5 +64,5 @@ func PrintSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data [
 			ui.Yellow.Sprintf("%#04x", sh.Sh_addralign),
 		)
 	}
-	fmt.Print(sb.String())
+	return sb.String()
 }

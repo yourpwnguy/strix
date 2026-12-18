@@ -8,8 +8,13 @@ import (
 	"github.com/yourpwnguy/strix/internal/ui"
 )
 
-// Print ELF Header in colored and formatted way
+// PrintELFHeader displays the ELF header in a colored, formatted layout.
 func PrintELFHeader(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr) {
+	fmt.Print(formatELFHeader(ehdr, phdr))
+}
+
+// formatELFHeader builds the ELF header output.
+func formatELFHeader(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr) string {
 	e_ident := &ehdr.E_ident
 
 	var sb strings.Builder
@@ -125,5 +130,5 @@ func PrintELFHeader(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr) {
 	sb.WriteString(ui.Green.Sprintf("%d\n", ehdr.E_shstrndx))
 
 	// ELF Single output
-	fmt.Print(sb.String())
+	return sb.String()
 }
