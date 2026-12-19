@@ -1,8 +1,7 @@
 package types
 
 const (
-	// Magic number validation for ELF
-	// We will be fucked up if we try it in Big-endian OS
+	// ELF magic bytes (0x7f 'E' 'L' 'F') in little-endian order.
 	ELF_MAGIC Elf64_Word = 0x464c457f
 
 	// ELF Class (ei_class)
