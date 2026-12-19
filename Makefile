@@ -5,7 +5,7 @@ GOPATH := $(shell go env GOPATH)
 
 VERSION := $(shell git describe --tags --dirty --always 2>/dev/null || echo dev)
 
-.PHONY: build run clean test cover install uninstall fmt vet check
+.PHONY: build run clean test cover bench install uninstall fmt vet check
 
 build:
 	@mkdir -p $(BUILD_DIR)
@@ -36,6 +36,9 @@ test:
 
 cover:
 	@go test -cover ./...
+
+bench:
+	@go test -run '^$' -bench . -benchmem ./...
 
 fmt:
 	@go fmt ./...
