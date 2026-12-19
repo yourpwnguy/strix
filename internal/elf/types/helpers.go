@@ -41,12 +41,26 @@ func GetEiOSABI(ei_osabi uint8) string {
 	switch ei_osabi {
 	case ELFOSABI_NONE:
 		return "UNIX - System V"
+	case ELFOSABI_HPUX:
+		return "UNIX - HP-UX"
+	case ELFOSABI_NETBSD:
+		return "UNIX - NetBSD"
 	case ELFOSABI_LINUX:
 		return "UNIX - GNU"
+	case ELFOSABI_SOLARIS:
+		return "UNIX - Solaris"
+	case ELFOSABI_AIX:
+		return "UNIX - AIX"
+	case ELFOSABI_IRIX:
+		return "UNIX - IRIX"
 	case ELFOSABI_FREEBSD:
-		return "UNIX - FREEBSD"
+		return "UNIX - FreeBSD"
+	case ELFOSABI_TRU64:
+		return "UNIX - TRU64"
+	case ELFOSABI_MODESTO:
+		return "Novell - Modesto"
 	case ELFOSABI_OPENBSD:
-		return "UNIX - OPENBSD"
+		return "UNIX - OpenBSD"
 	case ELFOSABI_STANDALONE:
 		return "Standalone"
 	default:

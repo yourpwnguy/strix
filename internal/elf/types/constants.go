@@ -20,8 +20,15 @@ const (
 
 	// OS/ABI (ei_osabi)
 	ELFOSABI_NONE       uint8 = 0
+	ELFOSABI_HPUX       uint8 = 1
+	ELFOSABI_NETBSD     uint8 = 2
 	ELFOSABI_LINUX      uint8 = 3
+	ELFOSABI_SOLARIS    uint8 = 6
+	ELFOSABI_AIX        uint8 = 7
+	ELFOSABI_IRIX       uint8 = 8
 	ELFOSABI_FREEBSD    uint8 = 9
+	ELFOSABI_TRU64      uint8 = 10
+	ELFOSABI_MODESTO    uint8 = 11
 	ELFOSABI_OPENBSD    uint8 = 12
 	ELFOSABI_STANDALONE uint8 = 255
 

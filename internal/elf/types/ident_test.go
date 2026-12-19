@@ -49,9 +49,16 @@ func TestGetEiOSABI(t *testing.T) {
 		want string
 	}{
 		{"system v", ELFOSABI_NONE, "UNIX - System V"},
+		{"hpux", ELFOSABI_HPUX, "UNIX - HP-UX"},
+		{"netbsd", ELFOSABI_NETBSD, "UNIX - NetBSD"},
 		{"gnu", ELFOSABI_LINUX, "UNIX - GNU"},
-		{"freebsd", ELFOSABI_FREEBSD, "UNIX - FREEBSD"},
-		{"openbsd", ELFOSABI_OPENBSD, "UNIX - OPENBSD"},
+		{"solaris", ELFOSABI_SOLARIS, "UNIX - Solaris"},
+		{"aix", ELFOSABI_AIX, "UNIX - AIX"},
+		{"irix", ELFOSABI_IRIX, "UNIX - IRIX"},
+		{"freebsd", ELFOSABI_FREEBSD, "UNIX - FreeBSD"},
+		{"tru64", ELFOSABI_TRU64, "UNIX - TRU64"},
+		{"modesto", ELFOSABI_MODESTO, "Novell - Modesto"},
+		{"openbsd", ELFOSABI_OPENBSD, "UNIX - OpenBSD"},
 		{"standalone", ELFOSABI_STANDALONE, "Standalone"},
 		{"unknown", 0xfe, "<Unknown>"},
 	}
