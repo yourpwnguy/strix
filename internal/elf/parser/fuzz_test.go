@@ -1,6 +1,7 @@
 package parser
 
 import (
+	"encoding/binary"
 	"testing"
 
 	"github.com/yourpwnguy/strix/internal/elf/types"
@@ -31,6 +32,45 @@ func FuzzParseELFHeader(f *testing.F) {
 		}
 		if hdr.E_ehsize != elf64EhdrSize {
 			t.Fatalf("accepted header size %d", hdr.E_ehsize)
+		}
+	})
+}
+
+func FuzzParseHeaderChain(f *testing.F) {
+	// Room for four program headers and four section headers so mutations
+	// can reach the table parsers instead of stopping at the bounds checks.
+	seed := make([]byte, 64+4*56+4*64)
+	copy(seed, validHeader())
+	binary.LittleEndian.PutUint64(seed[32:], 64)
+	binary.LittleEndian.PutUint64(seed[40:], 64+4*56)
+	binary.LittleEndian.PutUint16(seed[54:], 56)
+	binary.LittleEndian.PutUint16(seed[56:], 4)
+	binary.LittleEndian.PutUint16(seed[58:], 64)
+	binary.LittleEndian.PutUint16(seed[60:], 4)
+
+	f.Add(seed)
+	f.Add(validHeader())
+	f.Add([]byte{})
+
+	f.Fuzz(func(t *testing.T, data []byte) {
+		ehdr, err := ParseELFHeader(data)
+		if err != nil {
+			return
+		}
+
+		if phdr, err := ParseProgramHeaders(data, ehdr); err == nil && len(phdr) != int(ehdr.E_phnum) {
+			t.Fatalf("got %d program headers, want %d", len(phdr), ehdr.E_phnum)
+		}
+
+		shdr, err := ParseSectionHeaders(data, ehdr)
+		if err != nil {
+			return
+		}
+		if len(shdr) != int(ehdr.E_shnum) {
+			t.Fatalf("got %d section headers, want %d", len(shdr), ehdr.E_shnum)
+		}
+		if ehdr.E_shstrndx != types.SHN_UNDEF && shdr[ehdr.E_shstrndx].Sh_type != types.SHT_STRTAB {
+			t.Fatalf("accepted name table with type %#x", shdr[ehdr.E_shstrndx].Sh_type)
 		}
 	})
 }
