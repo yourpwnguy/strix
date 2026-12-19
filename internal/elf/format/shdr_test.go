@@ -33,6 +33,8 @@ func TestFormatSectionHeaders(t *testing.T) {
 				Sh_addr:      0x1000,
 				Sh_offset:    0x10,
 				Sh_size:      0x20,
+				Sh_link:      5,
+				Sh_info:      1,
 				Sh_entsize:   0x18,
 				Sh_addralign: 4,
 			},
@@ -42,6 +44,8 @@ func TestFormatSectionHeaders(t *testing.T) {
 		for _, want := range []string{
 			"Section Headers: 3 entries (offset 0x200)",
 			"EntSize",
+			"Link",
+			"Info",
 			".text",
 			"PROGBITS",
 			"0x0000000000001000",
