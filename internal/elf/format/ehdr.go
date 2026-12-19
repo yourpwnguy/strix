@@ -48,87 +48,72 @@ func formatELFHeader(ehdr *types.Elf64_Ehdr, phdr []types.Elf64_Phdr) string {
 	sb.WriteByte('\n')
 
 	// ELF Class Information
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Class:"))
-	sb.WriteString(ui.Green.Sprint(types.GetEiClass(e_ident.Ei_class)))
-	sb.WriteByte('\n')
+	writeLabeled(&sb, "Class:", ui.Green.Sprint(types.GetEiClass(e_ident.Ei_class)))
 
 	// ELF Data
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Data:"))
-	sb.WriteString(ui.Green.Sprint(types.GetEiData(e_ident.Ei_data)))
-	sb.WriteByte('\n')
+	writeLabeled(&sb, "Data:", ui.Green.Sprint(types.GetEiData(e_ident.Ei_data)))
 
 	// ELF Version
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Version:"))
-	sb.WriteString(ui.Green.Sprintf("%d (current)\n", e_ident.Ei_version))
+	writeLabeled(&sb, "Version:", ui.Green.Sprintf("%d (current)", e_ident.Ei_version))
 
 	// ELF OS/ABI
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "OS/ABI:"))
-	sb.WriteString(ui.Green.Sprint(types.GetEiOSABI(e_ident.Ei_osabi)))
-	sb.WriteByte('\n')
+	writeLabeled(&sb, "OS/ABI:", ui.Green.Sprint(types.GetEiOSABI(e_ident.Ei_osabi)))
 
 	// ELF ABI Version
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "ABI Version:"))
-	sb.WriteString(ui.Green.Sprintf("%d\n", e_ident.Ei_abiversion))
+	writeLabeled(&sb, "ABI Version:", ui.Green.Sprintf("%d", e_ident.Ei_abiversion))
 
 	// ELF Object file type
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Type:"))
-	sb.WriteString(ui.Yellow.Sprint(types.GetEType(ehdr.E_type, types.HasInterpreter(phdr))))
-	sb.WriteByte('\n')
+	writeLabeled(&sb, "Type:", ui.Yellow.Sprint(types.GetEType(ehdr.E_type, types.HasInterpreter(phdr))))
 
 	// ELF Machine - Architecture Information
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Machine:"))
 	eMachine := types.GetEMachine(ehdr.E_machine)
-	if strings.Contains((eMachine), "Advanced Micro Devices") {
-		sb.WriteString(ui.Red.Sprint(eMachine))
-	} else {
-		sb.WriteString(ui.Green.Sprint(eMachine))
+	machine := ui.Green.Sprint(eMachine)
+	if strings.Contains(eMachine, "Advanced Micro Devices") {
+		machine = ui.Red.Sprint(eMachine)
 	}
-	sb.WriteByte('\n')
+	writeLabeled(&sb, "Machine:", machine)
 
 	// ELF Object file version
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Version:"))
-	sb.WriteString(ui.Green.Sprintf("%#x\n", ehdr.E_version))
+	writeLabeled(&sb, "Version:", ui.Green.Sprintf("%#x", ehdr.E_version))
 
 	// ELF Entry point virtual address
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Entry Point Address:"))
-	sb.WriteString(ui.Yellow.Sprintf("%#016x\n", ehdr.E_entry))
+	writeLabeled(&sb, "Entry Point Address:", ui.Yellow.Sprintf("%#016x", ehdr.E_entry))
 
 	// ELF Program header table file offset
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Start of program headers:"))
-	sb.WriteString(ui.Green.Sprintf("%d (bytes into file)\n", ehdr.E_phoff))
+	writeLabeled(&sb, "Start of program headers:", ui.Green.Sprintf("%d (bytes into file)", ehdr.E_phoff))
 
 	// ELF Section header table file offset
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Start of section headers:"))
-	sb.WriteString(ui.Green.Sprintf("%d (bytes into file)\n", ehdr.E_shoff))
+	writeLabeled(&sb, "Start of section headers:", ui.Green.Sprintf("%d (bytes into file)", ehdr.E_shoff))
 
 	// ELF Processor-specific flags
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Flags:"))
-	sb.WriteString(ui.Green.Sprintf("%#x\n", ehdr.E_flags))
+	writeLabeled(&sb, "Flags:", ui.Green.Sprintf("%#x", ehdr.E_flags))
 
 	// ELF Header size in bytes
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Size of this header:"))
-	sb.WriteString(ui.Blue.Sprintf("%d (bytes)\n", ehdr.E_ehsize))
+	writeLabeled(&sb, "Size of this header:", ui.Blue.Sprintf("%d (bytes)", ehdr.E_ehsize))
 
 	// ELF Program header table entry size
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Size of program headers:"))
-	sb.WriteString(ui.Blue.Sprintf("%d (bytes)\n", ehdr.E_phentsize))
+	writeLabeled(&sb, "Size of program headers:", ui.Blue.Sprintf("%d (bytes)", ehdr.E_phentsize))
 
 	// ELF Program header table entry count
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Number of program headers:"))
-	sb.WriteString(ui.Green.Sprintf("%d\n", ehdr.E_phnum))
+	writeLabeled(&sb, "Number of program headers:", ui.Green.Sprintf("%d", ehdr.E_phnum))
 
 	// ELF Section header table entry size
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Size of section headers:"))
-	sb.WriteString(ui.Blue.Sprintf("%d (bytes)\n", ehdr.E_shentsize))
+	writeLabeled(&sb, "Size of section headers:", ui.Blue.Sprintf("%d (bytes)", ehdr.E_shentsize))
 
 	// ELF Section header table entry count
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Number of section headers:"))
-	sb.WriteString(ui.Green.Sprintf("%d\n", ehdr.E_shnum))
+	writeLabeled(&sb, "Number of section headers:", ui.Green.Sprintf("%d", ehdr.E_shnum))
 
 	// ELF Section header string table index
-	sb.WriteString(ui.Cyan.Sprintf("  %-35s", "Section header string table index:"))
-	sb.WriteString(ui.Green.Sprintf("%d\n", ehdr.E_shstrndx))
+	writeLabeled(&sb, "Section header string table index:", ui.Green.Sprintf("%d", ehdr.E_shstrndx))
 
 	// ELF Single output
 	return sb.String()
+}
+
+// writeLabeled writes a label in the fixed-width left column followed by its
+// already-styled value and a newline.
+func writeLabeled(sb *strings.Builder, label, value string) {
+	sb.WriteString(ui.Cyan.Sprintf("  %-35s", label))
+	sb.WriteString(value)
+	sb.WriteByte('\n')
 }
