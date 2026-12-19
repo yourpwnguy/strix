@@ -18,6 +18,13 @@ func TestMmapReaderClose(t *testing.T) {
 		t.Fatalf("Open() error = %v", err)
 	}
 
+	if got := r.Size(); got != 5 {
+		t.Fatalf("Size() = %d, want 5", got)
+	}
+	if got := string(r.Bytes()); got != "hello" {
+		t.Fatalf("Bytes() = %q, want %q", got, "hello")
+	}
+
 	if err := r.Close(); err != nil {
 		t.Fatalf("Close() error = %v", err)
 	}
