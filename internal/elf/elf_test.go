@@ -1,6 +1,7 @@
 package elf
 
 import (
+	"encoding/binary"
 	"testing"
 
 	"github.com/yourpwnguy/strix/internal/elf/types"
@@ -29,6 +30,64 @@ func testHeader() []byte {
 	data[20] = types.EV_CURRENT
 	data[52] = 64
 	return data
+}
+
+// testELF builds a minimal ELF with one empty program header and one empty
+// section header so the cached parse paths can be exercised.
+func testELF() []byte {
+	data := make([]byte, 64+56+64)
+	copy(data, testHeader())
+	binary.LittleEndian.PutUint64(data[32:], 64)
+	binary.LittleEndian.PutUint64(data[40:], 64+56)
+	binary.LittleEndian.PutUint16(data[54:], 56)
+	binary.LittleEndian.PutUint16(data[56:], 1)
+	binary.LittleEndian.PutUint16(data[58:], 64)
+	binary.LittleEndian.PutUint16(data[60:], 1)
+	return data
+}
+
+func TestCachedHeaders(t *testing.T) {
+	r := &fakeReader{data: testELF()}
+	p, err := NewELFParser(r)
+	if err != nil {
+		t.Fatalf("NewELFParser() error = %v", err)
+	}
+
+	hdr1, err := p.ELFHeader()
+	if err != nil {
+		t.Fatalf("ELFHeader() error = %v", err)
+	}
+	hdr2, err := p.ELFHeader()
+	if err != nil {
+		t.Fatalf("second ELFHeader() error = %v", err)
+	}
+	if hdr1 != hdr2 {
+		t.Fatal("ELFHeader() returned a different pointer on the second call")
+	}
+
+	phdr1, err := p.ProgramHeaders()
+	if err != nil {
+		t.Fatalf("ProgramHeaders() error = %v", err)
+	}
+	phdr2, err := p.ProgramHeaders()
+	if err != nil {
+		t.Fatalf("second ProgramHeaders() error = %v", err)
+	}
+	if &phdr1[0] != &phdr2[0] {
+		t.Fatal("ProgramHeaders() did not return the cached slice")
+	}
+
+	shdr1, err := p.SectionHeaders()
+	if err != nil {
+		t.Fatalf("SectionHeaders() error = %v", err)
+	}
+	shdr2, err := p.SectionHeaders()
+	if err != nil {
+		t.Fatalf("second SectionHeaders() error = %v", err)
+	}
+	if &shdr1[0] != &shdr2[0] {
+		t.Fatal("SectionHeaders() did not return the cached slice")
+	}
 }
 
 func TestCloseClearsCachedHeaders(t *testing.T) {
