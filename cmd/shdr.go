@@ -11,10 +11,11 @@ import (
 
 // shdrCmd displays ELF section headers with colored output.
 var shdrCmd = &cobra.Command{
-	Use:   "shdr <file>",
-	Short: "Display section headers from an ELF file",
-	Long:  "Parse and display the section headers from a given ELF file in a structured and colorized format.",
-	Args:  cobra.ExactArgs(1),
+	Use:     "shdr <file>",
+	Short:   "Display section headers from an ELF file",
+	Long:    "Parse and display the section headers from a given ELF file in a structured and colorized format.",
+	Example: "strix shdr /bin/ls",
+	Args:    cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		if strings.TrimSpace(args[0]) == "" {
 			return errors.New("provide an argument")
