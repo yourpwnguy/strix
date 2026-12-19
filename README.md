@@ -64,6 +64,18 @@ make build
 ```
 The compiled binary will be at ./bin/strix. You can run it directly from there or copy it somewhere in your PATH.
 
+## Development
+
+The Makefile wraps the usual checks:
+
+```bash
+make check   # go fmt, go vet, and the test suite
+make cover   # test coverage per package
+make bench   # parser benchmarks with allocation numbers
+```
+
+`make test` runs the tests verbosely if you want the full output.
+
 ## Platform support
 
 Currently this only works on Linux. The memory mapping code uses Linux-specific syscalls like mmap, mlock, and madvise. I have not tested it on other platforms and it will probably fail to compile or run on macOS, BSD, or Windows. Adding support for other platforms is possible but not something I have prioritized since I do all my binary analysis work on Linux anyway.
