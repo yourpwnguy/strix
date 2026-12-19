@@ -34,6 +34,8 @@ This project is not trying to be a complete replacement for all of binutils. It 
 
 ## Installation
 
+Building from source requires Go 1.25.3 or newer.
+
 ### Idiomatic way to install
 
 Go already simplifies this by providing an idiomatic way to build and install binaries from internet.
