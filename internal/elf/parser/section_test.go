@@ -68,4 +68,12 @@ func TestParseSectionHeaders(t *testing.T) {
 			t.Fatalf("len(shdr) = %d, want 2", len(shdr))
 		}
 	})
+
+	t.Run("name table index without sections", func(t *testing.T) {
+		ehdr := &types.Elf64_Ehdr{E_shstrndx: 1}
+		_, err := ParseSectionHeaders(data, ehdr)
+		if err == nil || !strings.Contains(err.Error(), "without section headers") {
+			t.Fatalf("ParseSectionHeaders() error = %v, want a missing section table error", err)
+		}
+	})
 }

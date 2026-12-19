@@ -13,6 +13,9 @@ const elf64ShdrSize = 64
 // ParseSectionHeaders validates and parses the ELF64 section headers.
 func ParseSectionHeaders(data []byte, ehdr *types.Elf64_Ehdr) ([]types.Elf64_Shdr, error) {
 	if ehdr.E_shnum == 0 {
+		if ehdr.E_shstrndx != types.SHN_UNDEF {
+			return nil, fmt.Errorf("section name table index %d without section headers", ehdr.E_shstrndx)
+		}
 		return nil, nil
 	}
 
