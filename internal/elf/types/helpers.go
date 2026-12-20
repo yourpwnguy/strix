@@ -725,13 +725,18 @@ func GetSType(shType uint32) string {
 }
 
 // GetStringTable returns the section name string table referenced by
-// e_shstrndx. It returns nil if the index or the table bounds are invalid.
+// e_shstrndx. It returns nil if the index, the section type, or the table
+// bounds are invalid.
 func GetStringTable(data []byte, ehdr *Elf64_Ehdr, shdr []Elf64_Shdr) []byte {
 	if int(ehdr.E_shstrndx) >= len(shdr) {
 		return nil
 	}
 
 	shstrtab := shdr[ehdr.E_shstrndx]
+	if shstrtab.Sh_type != SHT_STRTAB {
+		return nil
+	}
+
 	end := shstrtab.Sh_offset + shstrtab.Sh_size
 	if end < shstrtab.Sh_offset || end > uint64(len(data)) {
 		return nil
