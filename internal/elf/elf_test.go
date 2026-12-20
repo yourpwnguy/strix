@@ -2,6 +2,8 @@ package elf
 
 import (
 	"encoding/binary"
+	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/yourpwnguy/strix/internal/elf/types"
@@ -44,6 +46,22 @@ func testELF() []byte {
 	binary.LittleEndian.PutUint16(data[58:], 64)
 	binary.LittleEndian.PutUint16(data[60:], 1)
 	return data
+}
+
+func TestOpenErrors(t *testing.T) {
+	t.Run("missing file", func(t *testing.T) {
+		_, err := Open(filepath.Join(t.TempDir(), "missing"))
+		if err == nil || !strings.Contains(err.Error(), "open") {
+			t.Fatalf("Open() error = %v, want an open error", err)
+		}
+	})
+
+	t.Run("directory", func(t *testing.T) {
+		_, err := Open(t.TempDir())
+		if err == nil || !strings.Contains(err.Error(), "regular file") {
+			t.Fatalf("Open() error = %v, want a regular file error", err)
+		}
+	})
 }
 
 func TestCachedHeaders(t *testing.T) {
