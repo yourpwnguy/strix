@@ -12,13 +12,21 @@ func ErrorPrefix() string {
 	return "\033[0m[" + color.RedString("ERR") + "]"
 }
 
-// Some Defined Colors
+// Color styles used by the formatters. Each family usually marks one kind
+// of field so the output stays consistent across commands.
 var (
-	Cyan    = color.New(color.FgCyan)
-	Yellow  = color.New(color.FgYellow)
-	Blue    = color.New(color.FgBlue)
-	Red     = color.New(color.FgRed)
-	Green   = color.New(color.FgGreen)
+	// Cyan marks labels and section names.
+	Cyan = color.New(color.FgCyan)
+	// Yellow marks types, flags, and alignments.
+	Yellow = color.New(color.FgYellow)
+	// Blue marks byte sizes and read permissions.
+	Blue = color.New(color.FgBlue)
+	// Red marks table indices, execute permissions, and AMD machines.
+	Red = color.New(color.FgRed)
+	// Green marks most values, like addresses, offsets, and counts.
+	Green = color.New(color.FgGreen)
+	// Magenta marks table headers and magic bytes.
 	Magenta = color.New(color.FgMagenta)
-	Bold    = color.New(color.Bold)
+	// Bold marks the main title.
+	Bold = color.New(color.Bold)
 )
