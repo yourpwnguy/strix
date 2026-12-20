@@ -48,7 +48,7 @@ type EIdent struct {
 	Ei_pad        [7]uint8 // Padding
 }
 
-// Representing ELF Header for 64 Bit Executables
+// Elf64_Ehdr represents an ELF64 file header.
 type Elf64_Ehdr struct {
 	E_ident     EIdent     // Contains magic number and basic information about the ELF
 	E_type      Elf64_Half // Object file type
@@ -66,7 +66,7 @@ type Elf64_Ehdr struct {
 	E_shstrndx  Elf64_Half // Section header string table index
 }
 
-// Representing ELF program header
+// Elf64_Phdr represents an ELF64 program header.
 type Elf64_Phdr struct {
 	P_type   Elf64_Word
 	P_flags  Elf64_Word
@@ -78,7 +78,7 @@ type Elf64_Phdr struct {
 	P_align  Elf64_Xword
 }
 
-// Representing ELF Section Header
+// Elf64_Shdr represents an ELF64 section header.
 type Elf64_Shdr struct {
 	Sh_name      Elf64_Word  // Section name (string tbl index)
 	Sh_type      Elf64_Word  // Section type
@@ -87,7 +87,7 @@ type Elf64_Shdr struct {
 	Sh_offset    Elf64_Off   // Section file offset
 	Sh_size      Elf64_Xword // Section size in bytes
 	Sh_link      Elf64_Word  // Link to another section
-	Sh_info      Elf64_Word  // Addtional section information
+	Sh_info      Elf64_Word  // Additional section information
 	Sh_addralign Elf64_Xword // Section alignment
 	Sh_entsize   Elf64_Xword // Entry size if section holds table
 }
