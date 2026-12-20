@@ -54,9 +54,16 @@ func formatSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data 
 	// Table rows
 	for i := range shdr {
 		sh := &shdr[i]
+
+		// Keep long names from pushing the rest of the row out of line.
+		name := types.GetSectionNameFromStringTable(strtab, sh)
+		if len(name) > 24 {
+			name = name[:21] + "..."
+		}
+
 		fmt.Fprintf(&sb, "%s%s%s%s%s%s%s%s%s%s%s\n",
 			ui.Red.Sprintf("%-7s", fmt.Sprintf("[%02d]", i)),
-			ui.Cyan.Sprintf("%-24s", types.GetSectionNameFromStringTable(strtab, sh)),
+			ui.Cyan.Sprintf("%-24s", name),
 			ui.Yellow.Sprintf("%-16s", types.GetSType(sh.Sh_type)),
 			ui.Green.Sprintf("%-19s", fmt.Sprintf("%#016x", sh.Sh_addr)),
 			ui.Green.Sprintf("%-11s", fmt.Sprintf("%#08x", sh.Sh_offset)),

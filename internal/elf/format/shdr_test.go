@@ -60,4 +60,23 @@ func TestFormatSectionHeaders(t *testing.T) {
 			}
 		}
 	})
+
+	t.Run("long name", func(t *testing.T) {
+		const full = ".this_is_a_very_long_section_name"
+		names := []byte("\x00" + full + "\x00")
+		ehdr := &types.Elf64_Ehdr{E_shnum: 3, E_shstrndx: 1}
+		shdr := []types.Elf64_Shdr{
+			{},
+			{Sh_type: types.SHT_STRTAB, Sh_size: uint64(len(names))},
+			{Sh_name: 1, Sh_type: types.SHT_PROGBITS},
+		}
+
+		out := formatSectionHeaders(ehdr, shdr, names)
+		if want := full[:21] + "..."; !strings.Contains(out, want) {
+			t.Errorf("formatSectionHeaders() missing truncated name %q\noutput:\n%s", want, out)
+		}
+		if strings.Contains(out, full) {
+			t.Errorf("formatSectionHeaders() printed the untruncated name\noutput:\n%s", out)
+		}
+	})
 }
