@@ -51,6 +51,7 @@ func TestFormatProgramHeaders(t *testing.T) {
 			"Program Headers: 2 entries (offset 0x40)",
 			"INTERP",
 			"LOAD",
+			"R   E 0x0000",
 			"Section to Segment mapping:",
 			".text",
 		} {
