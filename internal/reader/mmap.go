@@ -8,9 +8,10 @@ import (
 
 // MmapReader provides memory-mapped read-only access to files.
 type MmapReader struct {
-	f    *os.File
-	data []byte
-	size int64
+	f      *os.File
+	data   []byte
+	size   int64
+	locked bool
 }
 
 // Open memory-maps a file and returns a ready-to-use reader.
@@ -52,17 +53,18 @@ func Open(path string) (*MmapReader, error) {
 		return nil, fmt.Errorf("mmap: %w", err)
 	}
 
-	// Lock pages in memory for critical binaries
-	_ = syscall.Mlock(data)
+	// Lock pages in memory for critical binaries. This is best effort.
+	locked := syscall.Mlock(data) == nil
 
 	// Tell kernel we will read sequentially
 	_ = syscall.Madvise(data, syscall.MADV_SEQUENTIAL|syscall.MADV_WILLNEED)
 
 	// Storing for cleanup
 	return &MmapReader{
-		f:    f,
-		data: data,
-		size: size,
+		f:      f,
+		data:   data,
+		size:   size,
+		locked: locked,
 	}, nil
 }
 
@@ -82,8 +84,10 @@ func (m *MmapReader) Close() error {
 	var err error
 
 	if m.data != nil {
-		// Mlock is best effort in Open, so a failed Munlock is not fatal.
-		_ = syscall.Munlock(m.data)
+		if m.locked {
+			_ = syscall.Munlock(m.data)
+			m.locked = false
+		}
 		if unmapErr := syscall.Munmap(m.data); unmapErr != nil {
 			err = fmt.Errorf("munmap: %w", unmapErr)
 		}
