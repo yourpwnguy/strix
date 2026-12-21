@@ -48,6 +48,18 @@ func TestGetInterpreter(t *testing.T) {
 			data: interp,
 			want: "<Invalid interpreter offset>",
 		},
+		{
+			name: "no terminator",
+			phdr: []Elf64_Phdr{{P_type: PT_INTERP, P_offset: 0, P_filesz: uint64(len("/lib/ld.so"))}},
+			data: []byte("/lib/ld.so"),
+			want: "/lib/ld.so",
+		},
+		{
+			name: "size overflow",
+			phdr: []Elf64_Phdr{{P_type: PT_INTERP, P_offset: ^uint64(0) - 1, P_filesz: 10}},
+			data: interp,
+			want: "<Invalid interpreter offset>",
+		},
 	}
 
 	for _, tt := range tests {
