@@ -59,6 +59,17 @@ func TestFormatSectionHeaders(t *testing.T) {
 				t.Errorf("formatSectionHeaders() missing %q\noutput:\n%s", want, out)
 			}
 		}
+
+		var textLine string
+		for _, line := range strings.Split(out, "\n") {
+			if strings.Contains(line, ".text") {
+				textLine = line
+				break
+			}
+		}
+		if !strings.HasSuffix(textLine, "5     1") {
+			t.Errorf("formatSectionHeaders() .text row = %q, want link 5 and info 1", textLine)
+		}
 	})
 
 	t.Run("long name", func(t *testing.T) {
