@@ -40,11 +40,16 @@ func Open(path string) (*MmapReader, error) {
 		return nil, fmt.Errorf("file is empty")
 	}
 
+	if int64(int(size)) != size {
+		f.Close()
+		return nil, fmt.Errorf("file too large to map: %d bytes", size)
+	}
+
 	// Memory map the file
 	data, err := syscall.Mmap(
 		int(f.Fd()),
 		0,
-		int(fi.Size()),
+		int(size),
 		syscall.PROT_READ,
 		syscall.MAP_SHARED|syscall.MAP_POPULATE, // ELF files are usually small, load it all
 	)
