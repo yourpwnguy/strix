@@ -161,6 +161,8 @@ There are several things that do not work or are not implemented yet.
 
 **Big endian is not supported**: The parsing assumes little endian byte order. The parser checks the EI_DATA field and rejects big endian files with an error instead of decoding garbage values. Supporting them would mean byte-swapping every multi-byte field while parsing.
 
+**Extended section numbering is not supported**: Files with 65,280 or more sections set `e_shnum` to zero and store the real count in section 0's `sh_size`; a large `e_shstrndx` is replaced by `SHN_XINDEX` with the real value in section 0's `sh_link`. The parser treats `e_shnum == 0` as no sections and rejects `SHN_XINDEX`, so those very large files are not handled.
+
 **Non-Linux platforms are not supported**: The memory mapping code uses Linux syscalls directly. Porting to macOS would require using the mmap from syscall or x/sys/unix differently, and Windows would need a completely different approach using MapViewOfFile or similar.
 
 ## Roadmap
