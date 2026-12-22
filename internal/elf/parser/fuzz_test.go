@@ -74,3 +74,32 @@ func FuzzParseHeaderChain(f *testing.F) {
 		}
 	})
 }
+
+func FuzzParseSectionHeaders(f *testing.F) {
+	f.Add(uint16(1), uint16(64), uint64(64), uint16(0), make([]byte, 128))
+	f.Add(uint16(0), uint16(0), uint64(0), uint16(0), []byte{})
+	f.Add(uint16(1), uint16(64), uint64(64), uint16(1), make([]byte, 128))
+
+	f.Fuzz(func(t *testing.T, shnum, shentsize uint16, shoff uint64, shstrndx uint16, data []byte) {
+		ehdr := &types.Elf64_Ehdr{
+			E_shnum:     shnum,
+			E_shentsize: shentsize,
+			E_shoff:     shoff,
+			E_shstrndx:  shstrndx,
+		}
+
+		shdr, err := ParseSectionHeaders(data, ehdr)
+		if err != nil {
+			return
+		}
+		if shnum == 0 && shstrndx != types.SHN_UNDEF {
+			t.Fatalf("accepted shstrndx %d with no sections", shstrndx)
+		}
+		if len(shdr) != int(shnum) {
+			t.Fatalf("got %d section headers, want %d", len(shdr), shnum)
+		}
+		if shstrndx != types.SHN_UNDEF && shdr[shstrndx].Sh_type != types.SHT_STRTAB {
+			t.Fatalf("accepted name table type %#x", shdr[shstrndx].Sh_type)
+		}
+	})
+}
