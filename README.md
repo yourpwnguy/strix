@@ -88,6 +88,8 @@ Strix has separate subcommands for different types of ELF information. Each comm
 
 Colors are enabled automatically on a terminal and disabled when output is piped. Use `--no-color` or set `NO_COLOR` to force plain text.
 
+Section names are truncated to keep the table aligned. Use `strix shdr --wide <file>` to show the full names.
+
 ### ELF Header
 
 The ehdr command shows the main ELF header. This includes basic information like the file class, architecture, entry point address, and the locations and sizes of the program and section header tables.
