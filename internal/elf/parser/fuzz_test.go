@@ -103,3 +103,28 @@ func FuzzParseSectionHeaders(f *testing.F) {
 		}
 	})
 }
+
+func FuzzParseProgramHeaders(f *testing.F) {
+	f.Add(uint16(1), uint16(56), uint64(64), make([]byte, 120))
+	f.Add(uint16(0), uint16(0), uint64(0), []byte{})
+	f.Add(uint16(1), uint16(56), uint64(0), make([]byte, 120))
+
+	f.Fuzz(func(t *testing.T, phnum, phentsize uint16, phoff uint64, data []byte) {
+		ehdr := &types.Elf64_Ehdr{
+			E_phnum:     phnum,
+			E_phentsize: phentsize,
+			E_phoff:     phoff,
+		}
+
+		phdr, err := ParseProgramHeaders(data, ehdr)
+		if err != nil {
+			return
+		}
+		if len(phdr) != int(phnum) {
+			t.Fatalf("got %d program headers, want %d", len(phdr), phnum)
+		}
+		if phnum > 0 && phoff < uint64(elf64EhdrSize) {
+			t.Fatalf("accepted program header table at %#x", phoff)
+		}
+	})
+}
