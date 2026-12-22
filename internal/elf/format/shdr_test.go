@@ -11,7 +11,7 @@ func TestFormatSectionHeaders(t *testing.T) {
 	disableColor(t)
 
 	t.Run("no sections", func(t *testing.T) {
-		out := formatSectionHeaders(&types.Elf64_Ehdr{}, nil, nil)
+		out := formatSectionHeaders(&types.Elf64_Ehdr{}, nil, nil, false)
 		if !strings.Contains(out, "There are no section headers in this file.") {
 			t.Fatalf("formatSectionHeaders() missing no-sections notice:\n%s", out)
 		}
@@ -40,7 +40,7 @@ func TestFormatSectionHeaders(t *testing.T) {
 			},
 		}
 
-		out := formatSectionHeaders(ehdr, shdr, names)
+		out := formatSectionHeaders(ehdr, shdr, names, false)
 		for _, want := range []string{
 			"Section Headers: 3 entries (offset 0x200)",
 			"EntSize",
@@ -82,12 +82,17 @@ func TestFormatSectionHeaders(t *testing.T) {
 			{Sh_name: 1, Sh_type: types.SHT_PROGBITS},
 		}
 
-		out := formatSectionHeaders(ehdr, shdr, names)
-		if want := full[:21] + "..."; !strings.Contains(out, want) {
+		out := formatSectionHeaders(ehdr, shdr, names, false)
+		if want := full[:20] + "..."; !strings.Contains(out, want) {
 			t.Errorf("formatSectionHeaders() missing truncated name %q\noutput:\n%s", want, out)
 		}
 		if strings.Contains(out, full) {
 			t.Errorf("formatSectionHeaders() printed the untruncated name\noutput:\n%s", out)
+		}
+
+		wide := formatSectionHeaders(ehdr, shdr, names, true)
+		if !strings.Contains(wide, full+" PROGBITS") {
+			t.Errorf("formatSectionHeaders(..., true) missing full name and separator %q\noutput:\n%s", full+" PROGBITS", wide)
 		}
 	})
 }

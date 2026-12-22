@@ -9,13 +9,14 @@ import (
 )
 
 // PrintSectionHeaders displays the section header table, resolving each name
-// through the section string table.
-func PrintSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data []byte) {
-	fmt.Print(formatSectionHeaders(ehdr, shdr, data))
+// through the section string table. When wide is true, long names are not
+// truncated.
+func PrintSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data []byte, wide bool) {
+	fmt.Print(formatSectionHeaders(ehdr, shdr, data, wide))
 }
 
 // formatSectionHeaders builds the section header output.
-func formatSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data []byte) string {
+func formatSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data []byte, wide bool) string {
 	var sb strings.Builder
 
 	// Taking estimation
@@ -57,8 +58,12 @@ func formatSectionHeaders(ehdr *types.Elf64_Ehdr, shdr []types.Elf64_Shdr, data 
 
 		// Keep long names from pushing the rest of the row out of line.
 		name := types.GetSectionNameFromStringTable(strtab, sh)
-		if len(name) > 24 {
-			name = name[:21] + "..."
+		if !wide {
+			if len(name) > 23 {
+				name = name[:20] + "..."
+			}
+		} else if len(name) >= 24 {
+			name += " "
 		}
 
 		fmt.Fprintf(&sb, "%s%s%s%s%s%s%s%s%s%s%s\n",

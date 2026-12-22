@@ -9,6 +9,9 @@ import (
 	"github.com/yourpwnguy/strix/internal/elf/format"
 )
 
+// shdrWide is set by the --wide flag to disable section name truncation.
+var shdrWide bool
+
 // shdrCmd displays ELF section headers with colored output.
 var shdrCmd = &cobra.Command{
 	Use:     "shdr <file>",
@@ -41,7 +44,11 @@ var shdrCmd = &cobra.Command{
 		}
 
 		// Pretty print the section headers.
-		format.PrintSectionHeaders(ehdr, shdr, elfParser.Data())
+		format.PrintSectionHeaders(ehdr, shdr, elfParser.Data(), shdrWide)
 		return nil
 	},
+}
+
+func init() {
+	shdrCmd.Flags().BoolVar(&shdrWide, "wide", false, "Show full section names without truncating")
 }
