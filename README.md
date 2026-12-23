@@ -20,7 +20,7 @@
 
 ---
 
-## Why it started ? 
+## Why it started?
 
 I have spent way too many hours staring at `readelf` output and suffering through walls of unformatted text. `readelf` has been around forever and it works fine for what it is, but every time I use it I end up getting nauseous.
 
