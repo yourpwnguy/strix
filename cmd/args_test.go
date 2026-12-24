@@ -8,7 +8,7 @@ import (
 )
 
 func TestCommandsRejectEmptyArgument(t *testing.T) {
-	commands := []*cobra.Command{ehdrCmd, phdrCmd, shdrCmd}
+	commands := []*cobra.Command{ehdrCmd, phdrCmd, shdrCmd, strtabCmd}
 	args := []struct {
 		name string
 		arg  string

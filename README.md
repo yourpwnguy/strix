@@ -119,6 +119,17 @@ strix shdr /bin/ls
 
 This shows you every section in the binary including debug sections, string tables, symbol tables, and everything else. The output is formatted in a table with columns aligned properly so you can actually read it without going crazy.
 
+### String Tables
+
+The strtab command dumps every string stored in a string table section. It defaults to `.strtab`, and you can ask for any other string table by name, like `.dynstr` to see the dynamic linking strings.
+
+```bash
+strix strtab /bin/ls            # .strtab by default
+strix strtab /bin/ls .dynstr    # dynamic linker strings
+```
+
+Each line shows the offset of the string inside the section, using the same hex numbering readelf prints for `--string-dump`. Asking for a section that is not a string table is an error instead of dumping arbitrary bytes as strings.
+
 ## How It Works
 
 ### Memory Mapped IO
@@ -176,8 +187,6 @@ Symbol table parsing for both .symtab and .dynsym sections. This includes resolv
 Relocation entries from .rela.dyn and .rela.plt sections. This is useful for understanding how dynamic linking works and what symbols need to be resolved at load time.
 
 Dynamic section parsing to show the dynamic linker tags like NEEDED libraries, RUNPATH, symbol versioning info, and other dynamic linking metadata.
-
-String table dumps for examining the raw string data in .strtab, .dynstr, and other string tables.
 
 ### Things I want to add eventually
 
