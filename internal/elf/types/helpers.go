@@ -724,6 +724,17 @@ func GetSType(shType uint32) string {
 	}
 }
 
+// SectionData returns the raw bytes of the section described by sh, sliced
+// from data. It returns nil when the section range is out of bounds.
+func SectionData(data []byte, sh *Elf64_Shdr) []byte {
+	end := sh.Sh_offset + sh.Sh_size
+	if end < sh.Sh_offset || end > uint64(len(data)) {
+		return nil
+	}
+
+	return data[sh.Sh_offset:end]
+}
+
 // GetStringTable returns the section name string table referenced by
 // e_shstrndx. It returns nil if the index, the section type, or the table
 // bounds are invalid.
@@ -737,12 +748,7 @@ func GetStringTable(data []byte, ehdr *Elf64_Ehdr, shdr []Elf64_Shdr) []byte {
 		return nil
 	}
 
-	end := shstrtab.Sh_offset + shstrtab.Sh_size
-	if end < shstrtab.Sh_offset || end > uint64(len(data)) {
-		return nil
-	}
-
-	return data[shstrtab.Sh_offset:end]
+	return SectionData(data, &shstrtab)
 }
 
 // GetSectionNameFromStringTable resolves a section name through the given string table.
