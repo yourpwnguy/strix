@@ -40,4 +40,5 @@ func init() {
 	rootCmd.AddCommand(ehdrCmd)
 	rootCmd.AddCommand(phdrCmd)
 	rootCmd.AddCommand(shdrCmd)
+	rootCmd.AddCommand(strtabCmd)
 }
